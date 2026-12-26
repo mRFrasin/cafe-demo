@@ -11,21 +11,27 @@
 <style>
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.5 "Golos Text",system-ui,sans-serif;padding-bottom:88px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 "Golos Text",system-ui,sans-serif}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
+img{display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px;width:100%}
-h1,h2{font-family:var(--display),system-ui,sans-serif;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(46px,11vw,132px);overflow-wrap:anywhere}
-h2{font-size:clamp(30px,5vw,52px);margin-bottom:28px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px;width:100%}
+h1,h2{font-family:var(--display),system-ui,sans-serif;line-height:1.05;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(34px,min(12vw,calc(min(100vw - 40px,1160px) / var(--len,8) * 1.12)),150px)}
+h2{font-size:clamp(30px,5vw,56px);margin-bottom:28px}
 h3{font-size:19px;font-weight:600;line-height:1.3}
+.note{color:var(--soft)}
 .demo{background:#111;color:#fff;text-align:center;padding:8px 20px;font-size:14px}
-header{position:relative;overflow:hidden;min-height:min(86svh,820px);display:flex;align-items:flex-end;color:#fff;background:#1a1a1a}
-header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
-header::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.5) 55%,rgba(0,0,0,.15))}
-header .wrap{position:relative;z-index:1;padding-top:120px;padding-bottom:48px}
+header{position:relative;overflow:hidden;min-height:min(88svh,860px);display:flex;align-items:flex-end;color:#fff;background:#1a1a1a}
+#hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.45) 55%,rgba(0,0,0,.3))}
+header .wrap{position:relative;z-index:1;padding-top:140px;padding-bottom:48px}
+header .top{position:absolute;z-index:2;top:0;left:0;right:0;padding-top:20px!important;padding-bottom:0!important;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:600}
+.top a{padding:10px 0}
+#status::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff8f7a;margin-right:9px}
+#status.open::before{background:#5fe08a}
 @keyframes settle{from{transform:scale(1.12)}to{transform:none}}
 .lead{font-size:20px;max-width:38ch;margin:18px 0 28px}
 .place{font-weight:600;margin-bottom:12px}
@@ -38,23 +44,32 @@ nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--lin
 nav .wrap{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
 nav a{padding:15px 0;white-space:nowrap;text-decoration:none;font-weight:600}
 nav a:hover{color:var(--accent)}
-section{padding:64px 0;scroll-margin-top:20px}
-.cat{scroll-margin-top:56px;padding-top:56px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:36px 24px}
-.dish .pic{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--tint)}
-.dish img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.dish:hover img{transform:scale(1.05)}
-.top{display:flex;justify-content:space-between;gap:16px;margin-top:14px}
-.top b{font-weight:600;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.dish p,.note{color:var(--soft)}
-.low{display:flex;justify-content:space-between;align-items:center;margin-top:10px;min-height:46px;color:var(--soft)}
-.step{display:flex;align-items:center;gap:4px;color:var(--ink)}
-.step span{min-width:28px;text-align:center;font-weight:600}
-.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1}
-.step button:hover{border-color:var(--accent)}
-.step .add{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.tint{background:var(--tint);margin-top:72px}
-.book{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:start}
+section{padding:72px 0;scroll-margin-top:20px}
+.feature{padding:0;background:var(--accent);color:var(--on);display:grid;grid-template-columns:1.1fr 1fr;align-items:center;overflow:hidden}
+.feature img{width:100%;height:100%;min-height:440px;max-height:620px;object-fit:cover}
+.feature div{padding:56px clamp(24px,6vw,96px)}
+.feature h2{margin:10px 0 18px;font-size:clamp(34px,5.5vw,72px)}
+.feature strong{font-weight:600}
+.feature p{font-size:20px;max-width:34ch;margin-bottom:28px}
+.feature .btn{background:var(--on);color:var(--accent);border-color:var(--on)}
+.cat{scroll-margin-top:56px;padding-top:64px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 24px}
+.grid.n2{grid-template-columns:repeat(2,1fr)}
+.pic{display:block;width:100%;padding:0;border:0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--tint)}
+.n2 .pic{aspect-ratio:3/2}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pic:hover img{transform:scale(1.05)}
+.body{padding-top:14px}
+.low{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.low b{font-weight:600;font-size:20px;margin-right:12px;font-variant-numeric:tabular-nums}
+.plus{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--accent);background:transparent;color:var(--accent);font-size:22px;font-weight:600;line-height:1;padding:0}
+.plus:hover,.plus.has{background:var(--accent);color:var(--on)}
+.plus.has{font-size:18px}
+.gal{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:repeat(2,minmax(0,280px));gap:12px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:10px;min-height:0}
+.gal img:first-child{grid-row:span 2}
+.tint{background:var(--tint)}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:start}
 .book>*{min-width:0}
 fieldset{border:0;padding:0;margin-bottom:26px;min-width:0}
 legend,label{font-weight:600;margin-bottom:10px;display:block;padding:0}
@@ -62,10 +77,11 @@ legend,label{font-weight:600;margin-bottom:10px;display:block;padding:0}
 .opt{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 15px;min-width:46px;min-height:46px}
 .opt:hover{border-color:var(--accent)}
 [aria-pressed=true].opt,[aria-pressed=true].tbl{background:var(--accent);border-color:var(--accent);color:var(--on)}
+#mode{margin-bottom:28px}
 .hall{position:relative;background:var(--card);border:3px solid var(--ink);border-radius:6px;padding:40px 16px}
 .floor{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:64px 24px 64px;gap:0 10px}
 .hall i{position:absolute;font-style:normal;font-size:14px;color:var(--soft);background:var(--card);padding:0 10px}
-.hall .win{top:-12px;left:24px}.hall .door{bottom:-12px;right:24px}
+.win{top:-12px;left:24px}.door{bottom:-12px;right:24px}
 .tbl{border:2px solid var(--ink);background:var(--card);border-radius:10px;padding:0;line-height:1.15;font-weight:600;min-width:0}
 .tbl small{display:block;font-weight:400;font-size:13px}
 .tbl:hover:not(:disabled){border-color:var(--accent)}
@@ -77,143 +93,242 @@ input{width:100%;padding:12px 14px;border:1px solid var(--soft);border-radius:8p
 .chat{background:#d5e4ee;color:#122;border-radius:12px;padding:20px;max-width:440px;margin:14px 0}
 .chat pre{font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border-radius:12px;padding:14px 16px}
 .contacts p{margin-bottom:8px}
+.owner{background:#111;color:#fff}
+.owner .wrap{display:grid;grid-template-columns:auto 1fr;gap:32px 72px;align-items:center}
+.tent{background:var(--accent);color:var(--on);padding:28px;border-radius:12px;width:280px;text-align:center;font-weight:600;transform:rotate(-3deg)}
+.tent b{display:block;font:800 28px/1.1 var(--display),system-ui,sans-serif;margin-bottom:16px;overflow-wrap:anywhere}
+.tent img{width:100%;background:#fff;padding:14px;border-radius:6px;margin-bottom:14px;image-rendering:pixelated}
+.owner ul{padding-left:22px;font-size:19px;max-width:46ch}
+.owner li{margin-bottom:12px}
 .bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;display:flex;gap:18px;align-items:center;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.3)}
-dialog{margin:auto;width:min(480px,calc(100% - 32px));max-height:85vh;border:0;border-radius:14px;padding:28px;background:var(--bg);color:var(--ink)}
+dialog{margin:auto;width:min(480px,calc(100% - 32px));max-height:88vh;border:0;border-radius:14px;padding:28px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.65)}
 dialog h2{font-size:32px;margin-bottom:12px}
+#dish{width:min(560px,calc(100% - 32px));padding:0}
+#dimg{width:100%;aspect-ratio:7/5;max-height:40vh;object-fit:cover}
+.dbody{padding:24px 28px 28px}
+#dhas{margin:8px 0 20px}
 .line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step{display:flex;align-items:center;gap:4px}
+.step span{min-width:28px;text-align:center;font-weight:600}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1;padding:0}
+.step .add{background:var(--accent);border-color:var(--accent);color:var(--on)}
 .sum{display:flex;justify-content:space-between;font-weight:600;font-size:21px;margin:18px 0}
-dialog .plain{background:none;border:0;text-decoration:underline;padding:12px}
+.plain{background:none;border:0;text-decoration:underline;padding:12px}
 [hidden]{display:none!important}
-@media(max-width:820px){.book{grid-template-columns:1fr;gap:0}section{padding:48px 0}}
+@media(max-width:820px){
+ section{padding:52px 0}.book,.feature,.owner .wrap{grid-template-columns:1fr}
+ .feature{padding:0}.feature img{min-height:0;height:300px}.feature div{padding:36px 20px 44px}
+ .grid,.grid.n2{grid-template-columns:1fr;gap:20px}
+ .dish:not(:first-child){display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:start}
+ .dish:not(:first-child) .pic{aspect-ratio:1}.dish:not(:first-child) .body{padding:0}
+ .gal{grid-template-columns:1fr 1fr;grid-template-rows:240px 150px}.gal img:first-child{grid-row:auto;grid-column:span 2}
+ .tent{margin:0 auto}
+}
 @media(max-width:480px){.fields{grid-template-columns:1fr}.floor{gap:0 6px}.hall{padding:36px 10px}.tbl small{font-size:12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}header img{animation:none}.dish img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#hero{animation:none}.pic img{transition:none}}
 </style>
 </head>
 <body>
-<div class="demo" id="demo" hidden>Демо-версія: страви, ціни, фото та схема зали наведені для прикладу</div>
-<header><img id="hero" alt=""><div class="wrap">
- <p class="place" id="place"></p><h1 id="name"></h1><p class="lead" id="lead"></p>
- <div class="acts"><a class="btn" href="#book">Забронювати столик</a><a class="btn ghost" href="#cat0">Переглянути меню</a></div>
-</div></header>
-<nav aria-label="Розділи"><div class="wrap" id="nav"></div></nav>
+<div class="demo" id="demo" data-t="Демо-версія: страви, ціни та фото наведені для прикладу" hidden></div>
+<header><img id="hero" alt="">
+ <div class="wrap top"><span id="status"></span><a id="lang" href="#"></a></div>
+ <div class="wrap"><p class="place" id="place"></p><h1 id="name"></h1><p class="lead" id="lead"></p>
+ <div class="acts"><a class="btn" href="#book" id="act"></a><a class="btn ghost" href="#cat0" data-t="Меню"></a></div></div>
+</header>
+<nav><div class="wrap" id="nav"></div></nav>
 <main>
+<section class="feature"><img id="fimg" alt=""><div><strong id="ftitle"></strong><h2 id="fname"></h2><p id="ftext"></p><button class="btn" id="fadd" type="button"></button></div></section>
 <div class="wrap" id="cats"></div>
-<section class="tint" id="book"><div class="wrap"><h2>Оберіть столик</h2>
+<section><div class="wrap"><h2 data-t="Атмосфера"></h2><div class="gal" id="gallery"></div></div></section>
+<section class="tint" id="book"><div class="wrap"><h2 id="btitle"></h2>
+ <div class="opts" id="mode"></div>
  <form id="form" novalidate class="book">
   <div>
-   <fieldset><legend>Кількість гостей</legend><div class="opts" id="guests"></div></fieldset>
-   <fieldset><legend>День</legend><div class="opts" id="day"></div></fieldset>
-   <fieldset><legend>Час</legend><div class="opts" id="time"></div></fieldset>
+   <fieldset id="fguests"><legend data-t="Кількість гостей"></legend><div class="opts" id="guests"></div></fieldset>
+   <fieldset><legend data-t="День"></legend><div class="opts" id="day"></div></fieldset>
+   <fieldset><legend data-t="Час"></legend><div class="opts" id="time"></div></fieldset>
   </div>
   <div>
-   <fieldset><legend>Столик</legend><div class="hall"><i class="win">Вікна</i><div class="floor" id="floor"></div><i class="door">Вхід</i></div></fieldset>
+   <fieldset id="ftable"><legend data-t="Столик"></legend><div class="hall"><i class="win" data-t="Вікна"></i><div class="floor" id="floor"></div><i class="door" data-t="Вхід"></i></div></fieldset>
    <div class="fields">
-    <div><label for="cn">Ваше ім’я</label><input id="cn" autocomplete="name" maxlength="60"></div>
-    <div><label for="cp">Телефон</label><input id="cp" type="tel" autocomplete="tel" placeholder="067 123 45 67" maxlength="20"></div>
+    <div><label for="cn" data-t="Ваше ім’я"></label><input id="cn" autocomplete="name" maxlength="60"></div>
+    <div><label for="cp" data-t="Телефон"></label><input id="cp" type="tel" autocomplete="tel" placeholder="067 123 45 67" maxlength="20"></div>
    </div>
    <p class="note" id="with"></p>
    <p class="err" id="err" role="alert"></p>
-   <button class="btn" type="submit">Надіслати заявку</button>
+   <button class="btn" type="submit" data-t="Надіслати заявку"></button>
    <div class="done" id="done" tabindex="-1" hidden><strong id="dt"></strong><div class="chat"><pre id="msg"></pre></div><p class="note" id="dn"></p></div>
   </div>
  </form>
 </div></section>
-<section class="contacts"><div class="wrap"><h2>Контакти</h2><div id="contacts"></div></div></section>
+<section class="contacts"><div class="wrap"><h2 data-t="Контакти"></h2><div id="contacts"></div></div></section>
+<section class="owner" id="owner" hidden><div class="wrap">
+ <div class="tent"><b id="qname"></b><img id="qr" alt="QR-код цієї сторінки">Скануйте, щоб відкрити меню</div>
+ <div><h2>Власнику закладу</h2><ul>
+  <li>Наведіть камеру телефона на код, і відкриється ця сторінка. Такий код стоятиме на ваших столиках.</li>
+  <li>Замість прикладів будуть ваші страви, ціни, фото та схема зали.</li>
+  <li>Заявки надходять у Telegram українською, навіть якщо гість користується англійською.</li>
+ </ul></div>
+</div></section>
 </main>
-<button class="btn bar" id="bar" type="button" hidden><span>Моє замовлення</span><span id="barsum"></span></button>
-<dialog id="cart" aria-labelledby="ch"><h2 id="ch">Моє замовлення</h2>
- <p class="note">Покажіть цей екран офіціанту або додайте страви до бронювання.</p>
- <div id="lines"></div><div class="sum"><span>Разом</span><span id="total"></span></div>
- <button class="btn" id="tobook" type="button">До бронювання</button><button class="plain" id="close" type="button">Закрити</button>
+<button class="btn bar" id="bar" type="button" hidden><span data-t="Моє замовлення"></span><span id="barsum"></span></button>
+<dialog id="cart" aria-labelledby="ch"><h2 id="ch" data-t="Моє замовлення"></h2>
+ <p class="note" data-t="Покажіть цей екран офіціанту або оформіть заявку."></p>
+ <div id="lines"></div><div class="sum"><span data-t="Разом"></span><span id="total"></span></div>
+ <button class="btn" id="tobook" type="button" data-t="Оформити"></button><button class="plain" id="close" type="button" data-t="Закрити"></button>
 </dialog>
-<script src="config.js?v=2"></script>
+<dialog id="dish" aria-labelledby="dname"><img id="dimg" alt=""><div class="dbody"><h2 id="dname"></h2><p id="dtext"></p><p class="note" id="dhas"></p>
+ <fieldset id="dopt"><legend data-t="Оберіть варіант"></legend><div class="opts" id="dlist"></div></fieldset>
+ <button class="btn" id="dadd" type="button"></button><button class="plain" id="dclose" type="button" data-t="Закрити"></button></div>
+</dialog>
+<script src="config.js?v=3"></script>
+<script src="extras.js?v=3"></script>
 <script>
 const S = window.SITE, q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
 for (const k of ['name', 'city']) if (q.get(k)) S[k] = q.get(k).slice(0, 40);
-const T = Object.hasOwn(STYLES, q.get('style') || '') ? STYLES[q.get('style')] : STYLES[S.style];
+const styleName = Object.hasOwn(STYLES, q.get('style') || '') ? q.get('style') : S.style, T = STYLES[styleName];
+const lang = q.get('lang') === 'en' ? 'en' : 'uk';
+const t = s => lang === 'en' && EN[s] || s;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const button = (cls, text, click) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = click; return b; };
 const pad = n => String(n).padStart(2, '0');
+const uah = n => `${n} ${t('грн')}`;
 const photo = (id, w, h) => id.startsWith('http') ? id : `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&q=75&auto=format`;
+const weight = s => { const [n, u] = s.split(' '); return `${n} ${t(u)}`; };
 
+document.documentElement.lang = lang;
 for (const [k, v] of Object.entries(T.colors)) document.documentElement.style.setProperty('--' + k, v);
 document.documentElement.style.setProperty('--display', `"${T.family}"`);
 const font = el('link'); font.rel = 'stylesheet'; font.href = `https://fonts.googleapis.com/css2?family=${T.font}&display=swap`; document.head.append(font);
+document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
 
-document.title = `${S.name}: меню та бронювання`;
+const other = new URL(location.href); other.searchParams.set('lang', lang === 'en' ? 'uk' : 'en'); other.hash = '';
+$('lang').href = other; $('lang').textContent = lang === 'en' ? 'Українською' : 'English'; $('lang').lang = lang === 'en' ? 'uk' : 'en';
+document.title = `${S.name}: ${t(T.kind)}, ${t(S.city)}`;
 $('demo').hidden = !S.demo;
 $('hero').src = innerWidth < 700 ? photo(T.hero, 900, 1400) : photo(T.hero, 1920, 1200);
-$('place').textContent = `${T.kind}, ${S.city}`;
-$('name').textContent = S.name;
-$('lead').textContent = T.tagline;
-
-const dishes = T.menu.flatMap(c => c.items), count = new Map(), steppers = [];
-const chosen = () => dishes.filter(d => count.get(d));
-const total = () => chosen().reduce((s, d) => s + d.price * count.get(d), 0);
-function stepper(d) {
-  const box = el('div', 'step'), minus = el('button', '', '−'), n = el('span'), plus = el('button', 'add', '+');
-  minus.type = plus.type = 'button';
-  minus.setAttribute('aria-label', `Прибрати: ${d.name}`); plus.setAttribute('aria-label', `Додати: ${d.name}`);
-  const change = by => { count.set(d, Math.max(0, Math.min(20, (count.get(d) || 0) + by))); refresh(); };
-  minus.onclick = () => change(-1); plus.onclick = () => change(1);
-  box.append(minus, n, plus);
-  const draw = () => { const c = count.get(d) || 0; n.textContent = c || ''; minus.hidden = n.hidden = !c; };
-  draw(); steppers.push(draw);
-  return box;
+$('place').textContent = `${t(T.kind)}, ${t(S.city)}`;
+$('name').textContent = S.name; $('name').style.setProperty('--len', Math.max(...S.name.split(/\s+/).map(w => w.length), 4));
+$('lead').textContent = t(T.tagline);
+{
+  const now = new Date(), h = now.getHours(), open = !S.closedDays.includes(now.getDay()) && h >= S.open && h < S.close;
+  $('status').textContent = open ? `${t('Зараз відчинено до')} ${S.close}:00` : `${t('Зараз зачинено. Відчиняємо о')} ${S.open}:00`;
+  $('status').classList.toggle('open', open);
 }
-let booking = false;
-new IntersectionObserver(e => { booking = e[e.length - 1].isIntersecting; refresh(); }, { rootMargin: '0px 0px -45% 0px' }).observe($('book'));
-const lines = new Map();
-dishes.forEach(d => { const r = el('div', 'line'), t = el('div'); t.append(el('h3', '', d.name), el('span', 'note', `${d.price} грн`)); r.append(t, stepper(d)); r.hidden = true; lines.set(d, r); $('lines').append(r); });
+
+// Кошик: ключ «номер страви | номер варіанта». Зберігається до закриття вкладки.
+const dishes = T.menu.flatMap(c => c.items), info = d => DISH_INFO[d.name] || {}, choices = d => OPTIONS[info(d).options] || null;
+const store = `cart:${S.name}:${styleName}`, badges = [];
+let cart = {};
+try { cart = JSON.parse(sessionStorage.getItem(store)) || {}; } catch {}
+for (const k of Object.keys(cart)) if (!dishes[k.split('|')[0]] || !(cart[k] > 0)) delete cart[k];
+const item = key => { const [i, o] = key.split('|').map(Number), d = dishes[i], c = choices(d)?.[o]; return { d, c, price: d.price + (c ? c.add : 0) }; };
+const total = () => Object.entries(cart).reduce((s, [k, n]) => s + item(k).price * n, 0);
+function change(key, by) {
+  const n = Math.max(0, Math.min(20, (cart[key] || 0) + by));
+  if (n) cart[key] = n; else delete cart[key];
+  try { sessionStorage.setItem(store, JSON.stringify(cart)); } catch {}
+  refresh();
+}
+let ordering = false;
 function refresh() {
-  steppers.forEach(f => f());
-  lines.forEach((r, d) => { r.hidden = !count.get(d); });
   const sum = total();
-  $('bar').hidden = !sum || booking; $('barsum').textContent = $('total').textContent = `${sum} грн`;
-  $('with').textContent = sum ? `До заявки додамо страви на ${sum} грн.` : '';
+  badges.forEach(f => f());
+  $('bar').hidden = !sum || ordering;
+  $('barsum').textContent = $('total').textContent = uah(sum);
+  $('with').textContent = sum ? `${t('Додамо до заявки страви на')} ${uah(sum)}` : pick.mode === 'pickup' ? t('Оберіть страви в меню, щоб замовити з собою.') : '';
+  $('lines').replaceChildren(...Object.keys(cart).map(key => {
+    const { d, c, price } = item(key), r = el('div', 'line'), box = el('div'), step = el('div', 'step');
+    box.append(el('h3', '', t(d.name)), el('span', 'note', `${c && c.add ? t(c.name) + ', ' : ''}${uah(price)}`));
+    const minus = button('', '−', () => change(key, -1)), plus = button('add', '+', () => change(key, 1));
+    minus.setAttribute('aria-label', `${t('Прибрати')}: ${t(d.name)}`); plus.setAttribute('aria-label', `${t('Додати')}: ${t(d.name)}`);
+    step.append(minus, el('span', '', String(cart[key])), plus); r.append(box, step); return r;
+  }));
   if (!sum && $('cart').open) $('cart').close();
 }
-T.menu.forEach((cat, i) => {
-  const a = el('a', '', cat.title); a.href = '#cat' + i; $('nav').append(a);
-  const box = el('div', 'cat'), grid = el('div', 'grid'); box.id = 'cat' + i;
-  cat.items.forEach(d => {
-    const card = el('article', 'dish'), pic = el('div', 'pic'), img = el('img'), top = el('div', 'top'), low = el('div', 'low');
-    img.src = photo(d.photo, 640, 480); img.alt = d.name; img.loading = 'lazy'; pic.append(img);
-    top.append(el('h3', '', d.name), el('b', '', `${d.price} грн`));
-    low.append(el('span', '', d.weight), stepper(d));
-    card.append(pic, top, el('p', '', d.text), low); grid.append(card);
-  });
-  box.append(el('h2', '', cat.title), grid); $('cats').append(box);
-});
-const nb = el('a', '', 'Бронювання'); nb.href = '#book'; $('nav').append(nb);
-$('bar').onclick = () => $('cart').showModal();
-$('close').onclick = () => $('cart').close();
-$('tobook').onclick = () => { $('cart').close(); $('book').scrollIntoView(); };
 
-const pick = { guests: 2, day: null, time: null, table: null };
+// Картка страви
+function openDish(d) {
+  const i = dishes.indexOf(d), list = choices(d); let o = 0;
+  $('dimg').src = photo(d.photo, 900, 640); $('dimg').alt = t(d.name);
+  $('dname').textContent = t(d.name); $('dtext').textContent = `${t(d.text)}. ${weight(d.weight)}`;
+  const has = info(d).has;
+  $('dhas').textContent = has ? `${t('Містить:')} ${has.split(', ').map(t).join(', ')}` : '';
+  const price = () => { $('dadd').textContent = `${t('Додати за')} ${uah(d.price + (list ? list[o].add : 0))}`; };
+  $('dopt').hidden = !list;
+  if (list) $('dlist').replaceChildren(...list.map((c, n) => {
+    const b = button('opt', t(c.name) + (c.add ? ` +${c.add}` : ''), () => { o = n; [...$('dlist').children].forEach(x => x.setAttribute('aria-pressed', x === b)); price(); });
+    b.setAttribute('aria-pressed', n === 0); return b;
+  }));
+  price();
+  $('dadd').onclick = () => { change(`${i}|${o}`, 1); $('dish').close(); };
+  $('dish').showModal();
+}
+function addButton(d) {
+  const i = dishes.indexOf(d), b = button('plus', '', () => choices(d) ? openDish(d) : change(`${i}|0`, 1));
+  badges.push(() => {
+    const n = Object.entries(cart).reduce((s, [k, c]) => s + (k.split('|')[0] === String(i) ? c : 0), 0);
+    b.textContent = n || '+'; b.classList.toggle('has', n > 0);
+    b.setAttribute('aria-label', `${t('Додати')}: ${t(d.name)}${n ? ` (${n})` : ''}`);
+  });
+  return b;
+}
+T.menu.forEach((cat, i) => {
+  const a = el('a', '', t(cat.title)); a.href = '#cat' + i; $('nav').append(a);
+  const box = el('div', 'cat'), grid = el('div', 'grid n' + cat.items.length); box.id = 'cat' + i;
+  cat.items.forEach(d => {
+    const card = el('article', 'dish'), pic = button('pic', '', () => openDish(d)), img = el('img'), body = el('div', 'body'), low = el('div', 'low'), price = el('div');
+    img.src = photo(d.photo, 800, 600); img.alt = ''; img.loading = 'lazy'; pic.append(img); pic.setAttribute('aria-label', t(d.name));
+    price.append(el('b', '', uah(d.price)), el('span', 'note', weight(d.weight)));
+    low.append(price, addButton(d)); body.append(el('h3', '', t(d.name)), el('p', 'note', t(d.text)), low);
+    card.append(pic, body); grid.append(card);
+  });
+  box.append(el('h2', '', t(cat.title)), grid); $('cats').append(box);
+});
+const nb = el('a', '', t('Замовлення')); nb.href = '#book'; $('nav').append(nb);
+
+const star = dishes.find(d => d.name === T.feature.dish);
+$('fimg').src = photo(star.photo, 1200, 1000); $('fimg').alt = t(star.name);
+$('ftitle').textContent = t(T.feature.title); $('fname').textContent = t(star.name); $('ftext').textContent = t(T.feature.text);
+$('fadd').textContent = `${t('Додати за')} ${uah(star.price)}`; $('fadd').onclick = () => openDish(star);
+T.gallery.forEach((id, n) => { const im = el('img'); im.src = n ? photo(id, 800, 640) : photo(id, 1200, 1000); im.alt = ''; im.loading = 'lazy'; $('gallery').append(im); });
+
+$('bar').onclick = () => $('cart').showModal();
+$('close').onclick = () => $('cart').close(); $('dclose').onclick = () => $('dish').close();
+$('tobook').onclick = () => { $('cart').close(); $('book').scrollIntoView(); };
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+// Заявка: столик або замовлення з собою
+const pick = { mode: T.mode, guests: 2, day: null, time: null, table: null };
 function options(id, list) {
   $(id).replaceChildren(...list.map(o => {
-    const b = el('button', 'opt', o.label);
-    b.type = 'button';
-    b.setAttribute('aria-pressed', pick[id] === o.value);
-    b.onclick = () => {
+    const b = button('opt', o.label, () => {
       pick[id] = o.value;
       for (const x of $(id).children) x.setAttribute('aria-pressed', x === b);
       if (id === 'day') renderTimes();
       if (id === 'guests') renderTables();
-    };
+      if (id === 'mode') renderMode();
+    });
+    b.setAttribute('aria-pressed', pick[id] === o.value);
     return b;
   }));
 }
+function renderMode() {
+  const away = pick.mode === 'pickup';
+  $('fguests').hidden = $('ftable').hidden = away;
+  $('btitle').textContent = $('act').textContent = t(away ? 'Замовити з собою' : 'Забронювати столик');
+  $('done').hidden = true; $('err').textContent = '';
+  refresh();
+}
 function renderTables() {
   if (pick.table && pick.table.seats < pick.guests) pick.table = null;
-  $('floor').replaceChildren(...S.tables.map(t => {
-    const b = el('button', 'tbl', `№${t.n}`);
-    b.type = 'button'; b.append(el('small', '', `на ${t.seats}`));
-    b.style.gridArea = `${t.row} / ${t.col} / auto / span ${t.w}`;
-    b.disabled = t.seats < pick.guests;
-    b.setAttribute('aria-pressed', pick.table === t);
-    b.onclick = () => { pick.table = t; for (const x of $('floor').children) x.setAttribute('aria-pressed', x === b); };
+  $('floor').replaceChildren(...S.tables.map(x => {
+    const b = button('tbl', `№${x.n}`, () => { pick.table = x; for (const y of $('floor').children) y.setAttribute('aria-pressed', y === b); });
+    b.append(el('small', '', `${t('на')} ${x.seats}`));
+    b.style.gridArea = `${x.row} / ${x.col} / auto / span ${x.w}`;
+    b.disabled = x.seats < pick.guests;
+    b.setAttribute('aria-pressed', pick.table === x);
     return b;
   }));
 }
@@ -226,49 +341,60 @@ function slotsFor(day) {
   return out;
 }
 function renderTimes() {
-  if (!pick.day) { $('time').replaceChildren(el('p', 'note', 'Спочатку оберіть день')); return; }
   const slots = slotsFor(pick.day);
   if (!slots.includes(pick.time)) pick.time = null;
-  options('time', slots.map(t => ({ label: t, value: t })));
+  options('time', slots.map(x => ({ label: x, value: x })));
 }
+options('mode', [{ label: t('З собою'), value: 'pickup' }, { label: t('Столик у залі'), value: 'table' }]);
 options('guests', Array.from({ length: S.maxGuests }, (_, i) => ({ label: String(i + 1), value: i + 1 })));
 const days = [];
 for (let i = 0; days.length < 7 && i < 30; i++) {
   const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i);
   if (!S.closedDays.includes(d.getDay()) && slotsFor(d).length) days.push(d);
 }
-options('day', days.map(d => ({ label: d.toLocaleDateString('uk-UA', { weekday: 'short', day: 'numeric', month: 'short' }), value: d })));
-renderTimes(); renderTables();
+pick.day = days[0];
+options('day', days.map(d => ({ label: d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'uk-UA', { weekday: 'short', day: 'numeric', month: 'short' }), value: d })));
+renderTimes(); renderTables(); renderMode();
+new IntersectionObserver(e => { ordering = e[e.length - 1].isIntersecting; refresh(); }, { rootMargin: '0px 0px -45% 0px' }).observe($('book'));
 
 $('form').onsubmit = e => {
   e.preventDefault();
-  const name = $('cn').value.trim(), phone = $('cp').value.trim(), digits = phone.replace(/\D/g, '');
-  const missing = !pick.day ? 'Оберіть день' : !pick.time ? 'Оберіть час' : !pick.table ? 'Оберіть столик на схемі' : !name ? 'Вкажіть ім’я'
+  const away = pick.mode === 'pickup', keys = Object.keys(cart), name = $('cn').value.trim(), phone = $('cp').value.trim(), digits = phone.replace(/\D/g, '');
+  const missing = away && !keys.length ? 'Спочатку додайте страви з меню' : !pick.time ? 'Оберіть час' : !away && !pick.table ? 'Оберіть столик на схемі' : !name ? 'Вкажіть ім’я'
     : !/^(380\d{9}|0\d{9})$/.test(digits) ? 'Перевірте номер телефону, наприклад 067 123 45 67' : '';
-  $('err').textContent = missing;
+  $('err').textContent = t(missing);
   if (missing) { $('done').hidden = true; return; }
-  const order = chosen().map(d => `${d.name} × ${count.get(d)}`);
-  const text = [`Нове бронювання: ${S.name}`, `${pick.day.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' })}, ${pick.time}`,
-    `Гостей: ${pick.guests}, столик №${pick.table.n}`, `${name}, ${phone}`, ...(order.length ? ['', 'Страви:', ...order, `Разом: ${total()} грн`] : [])].join('\n');
+  // Повідомлення для закладу завжди українською, навіть якщо гість користується англійською.
+  const order = keys.map(k => { const { d, c } = item(k); return `${d.name}${c && c.add ? ` (${c.name.toLowerCase()})` : ''} × ${cart[k]}`; });
+  const text = [`${away ? 'Замовлення з собою' : 'Нове бронювання'}: ${S.name}`, `${pick.day.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' })}, ${pick.time}`,
+    ...(away ? [] : [`Гостей: ${pick.guests}, столик №${pick.table.n}`]), `${name}, ${phone}`, ...(order.length ? ['', ...order, `Разом: ${total()} грн`] : [])].join('\n');
   $('msg').textContent = text;
-  if (S.telegram) {
-    $('dt').textContent = 'Залишився один крок: надішліть повідомлення в Telegram';
-    $('dn').textContent = 'Якщо Telegram не відкрився, скопіюйте текст вище. Адміністратор підтвердить столик у відповідь.';
-    window.open(`https://t.me/${encodeURIComponent(S.telegram)}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-  } else {
-    $('dt').textContent = 'Таке повідомлення отримає адміністратор у Telegram';
-    $('dn').textContent = 'Це демо, тому заявку нікому не надіслано.';
-  }
+  $('dt').textContent = t(S.telegram ? 'Залишився один крок: надішліть повідомлення в Telegram' : 'Таке повідомлення отримає адміністратор у Telegram');
+  $('dn').textContent = t(S.telegram ? 'Якщо Telegram не відкрився, скопіюйте текст вище. Ми підтвердимо заявку у відповідь.' : 'Це демо, тому заявку нікому не надіслано.');
+  if (S.telegram) window.open(`https://t.me/${encodeURIComponent(S.telegram)}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   $('done').hidden = false; $('done').focus();
 };
 
 const c = $('contacts');
-c.append(el('p', '', `${S.city}, ${S.address}`), el('p', '', `Працюємо з ${S.open}:00 до ${S.close}:00`));
+c.append(el('p', '', `${t(S.city)}, ${S.address}`), el('p', '', `${t('Працюємо з')} ${S.open}:00 ${t('до')} ${S.close}:00`));
 const link = (text, href) => { const p = el('p'), a = el('a', '', text); a.href = href; p.append(a); c.append(p); };
 if (S.phone) link(S.phone, 'tel:' + S.phone.replace(/[^\d+]/g, ''));
 if (S.instagram) link('Instagram', 'https://instagram.com/' + encodeURIComponent(S.instagram));
 if (S.telegram) link('Telegram', 'https://t.me/' + encodeURIComponent(S.telegram));
-c.append(el('p', 'note', 'Фото: Unsplash'));
+if (!S.demo) link(t('Показати на карті'), 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${S.name}, ${S.city}, ${S.address}`));
+c.append(el('p', 'note', t('Фото: Unsplash')));
+
+// Блок для власника, лише в демо
+if (S.demo && lang === 'uk') {
+  const s = el('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+  s.onload = () => {
+    const page = new URL(location.href); page.hash = '';
+    const code = qrcode(0, 'M'); code.addData(page.href); code.make();
+    $('qr').src = code.createDataURL(6, 0); $('qname').textContent = S.name; $('owner').hidden = false;
+  };
+  document.head.append(s);
+}
+
 </script>
 </body>
 </html>
