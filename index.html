@@ -40,6 +40,23 @@ header .top{position:absolute;z-index:2;top:0;left:0;right:0;padding-top:20px!im
 .btn:hover{filter:brightness(1.12)}
 .btn.ghost{background:transparent;border-color:#fff;color:#fff}
 .btn.ghost:hover{background:rgba(255,255,255,.16);filter:none}
+#cup{position:absolute;inset:0;width:100%;height:100%;display:block}
+.live{background:var(--accent);min-height:min(94svh,900px);align-items:center;touch-action:pan-y}
+.live::after{content:none}
+.live .wrap{pointer-events:none}
+.live .wrap a,.live .wrap button{pointer-events:auto}
+.live .text{padding-top:90px}
+.live .text>*{max-width:min(480px,41vw)}
+.live h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.live .lead{font-size:clamp(20px,2.3vw,28px);line-height:1.35;margin:0 0 30px}
+.live .btn:not(.ghost){background:#fff;border-color:#fff;color:var(--accent)}
+.live :focus-visible{outline-color:#fff}
+.drinks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.drinks button{background:transparent;border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:8px 16px;min-height:46px;font-weight:600}
+.drinks button:hover{border-color:#fff}
+.drinks [aria-pressed=true]{background:#fff;color:var(--accent);border-color:#fff}
+.stir{margin-top:22px;font-weight:600}
+#mine{width:100%;max-width:440px;height:340px;border-radius:12px;margin-bottom:20px;display:block;touch-action:pan-y}
 nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:3}
 nav .wrap{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
 nav a{padding:15px 0;white-space:nowrap;text-decoration:none;font-weight:600}
@@ -124,6 +141,8 @@ dialog h2{font-size:32px;margin-bottom:12px}
  .dish:not(:first-child) .pic{aspect-ratio:1}.dish:not(:first-child) .body{padding:0}
  .gal{grid-template-columns:1fr 1fr;grid-template-rows:240px 150px}.gal img:first-child{grid-row:auto;grid-column:span 2}
  .tent{margin:0 auto}
+ .live{align-items:flex-end;min-height:0}.live .text{padding-top:calc(min(100vw,560px) + 84px);padding-bottom:36px}.live .text>*{max-width:none}
+ .live .lead{font-size:19px;margin-bottom:20px}.live .place{margin-bottom:6px}.drinks{margin-bottom:16px}.drinks button{padding:8px 12px;font-size:15px}
 }
 @media(max-width:480px){.fields{grid-template-columns:1fr}.floor{gap:0 6px}.hall{padding:36px 10px}.tbl small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#hero{animation:none}.pic img{transition:none}}
@@ -131,10 +150,11 @@ dialog h2{font-size:32px;margin-bottom:12px}
 </head>
 <body>
 <div class="demo" id="demo" data-t="Демо-версія: страви, ціни та фото наведені для прикладу" hidden></div>
-<header><img id="hero" alt="">
+<header id="top"><img id="hero" alt=""><canvas id="cup" aria-hidden="true" hidden></canvas>
  <div class="wrap top"><span id="status"></span><a id="lang" href="#"></a></div>
- <div class="wrap"><p class="place" id="place"></p><h1 id="name"></h1><p class="lead" id="lead"></p>
- <div class="acts"><a class="btn" href="#book" id="act"></a><a class="btn ghost" href="#cat0" data-t="Меню"></a></div></div>
+ <div class="wrap text"><p class="place" id="place"></p><h1 id="name"></h1><p class="lead" id="lead"></p>
+ <div class="drinks" id="drinks" hidden></div>
+ <div class="acts"><button class="btn" id="hadd" type="button" hidden></button><a class="btn" href="#book" id="act"></a><a class="btn ghost" href="#cat0" data-t="Меню"></a></div><p class="stir" id="stir" data-t="Проведіть по каві: її можна помішати" hidden></p></div>
 </header>
 <nav><div class="wrap" id="nav"></div></nav>
 <main>
@@ -158,7 +178,7 @@ dialog h2{font-size:32px;margin-bottom:12px}
    <p class="note" id="with"></p>
    <p class="err" id="err" role="alert"></p>
    <button class="btn" type="submit" data-t="Надіслати заявку"></button>
-   <div class="done" id="done" tabindex="-1" hidden><strong id="dt"></strong><div class="chat"><pre id="msg"></pre></div><p class="note" id="dn"></p></div>
+   <div class="done" id="done" tabindex="-1" hidden><canvas id="mine" aria-hidden="true" hidden></canvas><strong id="dt"></strong><div class="chat"><pre id="msg"></pre></div><p class="note" id="dn"></p></div>
   </div>
  </form>
 </div></section>
@@ -182,8 +202,9 @@ dialog h2{font-size:32px;margin-bottom:12px}
  <fieldset id="dopt"><legend data-t="Оберіть варіант"></legend><div class="opts" id="dlist"></div></fieldset>
  <button class="btn" id="dadd" type="button"></button><button class="plain" id="dclose" type="button" data-t="Закрити"></button></div>
 </dialog>
-<script src="config.js?v=3"></script>
-<script src="extras.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="extras.js?v=4"></script>
+<script src="cup.js?v=4"></script>
 <script>
 const S = window.SITE, q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
 for (const k of ['name', 'city']) if (q.get(k)) S[k] = q.get(k).slice(0, 40);
@@ -207,7 +228,8 @@ const other = new URL(location.href); other.searchParams.set('lang', lang === 'e
 $('lang').href = other; $('lang').textContent = lang === 'en' ? 'Українською' : 'English'; $('lang').lang = lang === 'en' ? 'uk' : 'en';
 document.title = `${S.name}: ${t(T.kind)}, ${t(S.city)}`;
 $('demo').hidden = !S.demo;
-$('hero').src = innerWidth < 700 ? photo(T.hero, 900, 1400) : photo(T.hero, 1920, 1200);
+const showPhoto = () => { $('hero').hidden = false; $('hero').src = innerWidth < 700 ? photo(T.hero, 900, 1400) : photo(T.hero, 1920, 1200); };
+if (!T.cup) showPhoto();
 $('place').textContent = `${t(T.kind)}, ${t(S.city)}`;
 $('name').textContent = S.name; $('name').style.setProperty('--len', Math.max(...S.name.split(/\s+/).map(w => w.length), 4));
 $('lead').textContent = t(T.tagline);
@@ -299,6 +321,29 @@ $('close').onclick = () => $('cart').close(); $('dclose').onclick = () => $('dis
 $('tobook').onclick = () => { $('cart').close(); $('book').scrollIntoView(); };
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
+// Жива чашка на першому екрані (лише стиль, де T.cup). Без WebGL2 лишається фото.
+let cup = null, mine = null, drink = T.cup && dishes.find(d => d.name === T.cup[0]);
+if (T.cup) {
+  const back = () => { $('cup').hidden = $('drinks').hidden = $('hadd').hidden = $('stir').hidden = true; $('act').hidden = false; $('top').classList.remove('live'); showPhoto(); };
+  $('hero').hidden = true; $('cup').hidden = false; $('top').classList.add('live');
+  cup = makeCup($('cup'), { text: S.name, family: T.family, bg: T.colors.accent, drink: drink.name, zone: $('top'), scroll: true, lost: back,
+    layout: (w, h) => innerWidth <= 820 ? { x: w / 2, y: 74 + Math.min(w, 560) * .485, r: Math.min(w, 560) * .43, handle: -.75 }
+      : { x: w / 2 + Math.min(w, 1200) * .24, y: h * .52, r: Math.min(h * .4, w * .26), handle: -.62 } });
+  if (cup) {
+    const show = () => { $('hadd').textContent = `${t('Додати за')} ${uah(drink.price)}`; };
+    $('drinks').append(...T.cup.map(name => {
+      const b = button('', t(name), () => {
+        if (drink.name !== name) cup.setDrink(name);
+        drink = dishes.find(d => d.name === name); show();
+        for (const x of $('drinks').children) x.setAttribute('aria-pressed', x === b);
+      });
+      b.setAttribute('aria-pressed', name === drink.name); return b;
+    }));
+    show(); $('hadd').onclick = () => openDish(drink);
+    $('drinks').hidden = $('hadd').hidden = $('stir').hidden = false; $('act').hidden = true;
+  } else back();
+}
+
 // Заявка: столик або замовлення з собою
 const pick = { mode: T.mode, guests: 2, day: null, time: null, table: null };
 function options(id, list) {
@@ -372,7 +417,16 @@ $('form').onsubmit = e => {
   $('dt').textContent = t(S.telegram ? 'Залишився один крок: надішліть повідомлення в Telegram' : 'Таке повідомлення отримає адміністратор у Telegram');
   $('dn').textContent = t(S.telegram ? 'Якщо Telegram не відкрився, скопіюйте текст вище. Ми підтвердимо заявку у відповідь.' : 'Це демо, тому заявку нікому не надіслано.');
   if (S.telegram) window.open(`https://t.me/${encodeURIComponent(S.telegram)}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-  $('done').hidden = false; $('done').focus();
+  $('done').hidden = false;
+  // Чашка з ім’ям гостя
+  if (cup) {
+    const first = name.split(/\s+/)[0].slice(0, 14);
+    $('mine').hidden = false;
+    if (mine) mine.setText(first);
+    else mine = makeCup($('mine'), { text: first, family: T.family, bg: T.colors.accent, drink: drink.name, layout: (w, h) => ({ x: w / 2, y: h / 2, r: h * .41, handle: -.62 }) });
+    if (!mine) $('mine').hidden = true;
+  }
+  $('done').focus({ preventScroll: true }); $('done').scrollIntoView({ block: 'center' });
 };
 
 const c = $('contacts');

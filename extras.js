@@ -6,7 +6,7 @@ Object.assign(STYLES.pizza, { mode: "table",
 Object.assign(STYLES.bistro, { mode: "table",
   feature: { title: "Страва тижня", dish: "Стейк із картоплею фрі", text: "Соковита яловичина з розмарином і гора золотистої картоплі." },
   gallery: ["1667388969250-1c7220bf3f37", "1572715376701-98568319fd0b", "1786209677036-1580ca1b280d"] });
-Object.assign(STYLES.coffee, { mode: "pickup",
+Object.assign(STYLES.coffee, { mode: "pickup", cup: ["Капучино", "Флет-вайт", "Айс-матча"],
   feature: { title: "Сніданок тижня", dish: "Тости з авокадо", text: "Два тости з авокадо та яйцем. Найкраще смакують із капучино." },
   gallery: ["1770739538932-433941c1267e", "1609050471053-8636409f9f5b", "1514066558159-fc8c737ef259"] });
 Object.assign(STYLES.asia, { mode: "table",
@@ -34,6 +34,7 @@ window.DISH_INFO = {
 };
 
 window.EN = {
+  "Проведіть по каві: її можна помішати": "Swipe across the coffee to stir it",
   "Піцерія": "Pizzeria", "Бістро": "Bistro", "Кав’ярня": "Coffee shop", "Азійська кухня": "Asian kitchen", "Рослинна кухня": "Plant-based kitchen",
   "Піца з дров’яної печі, паста й десерти. Оберіть страви та столик ще вдома.": "Wood-fired pizza, pasta and desserts. Pick your dishes and table before you leave home.",
   "Щедрі сніданки, стейки й вечері з друзями. Оберіть страви та столик ще вдома.": "Generous breakfasts, steaks and dinners with friends. Pick your dishes and table before you leave home.",

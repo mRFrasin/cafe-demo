@@ -5,7 +5,7 @@ window.SITE = {
   demo: true,              // false після оплати: прибирає позначку «Демо»
   name: "Клітинка",
   city: "Київ",
-  style: "bistro",
+  style: "coffee",
   address: "вул. Прикладна, 1",
   phone: "",               // наприклад "+380 00 000 00 00"
   instagram: "",           // нік без @
