@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mars Groom. Грумінг у Харкові</title>
+<meta name="description" content="Оберіть породу, побачте ціну та надішліть запис у Direct. Приклад сайту.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a7c76">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a7c76'/><g fill='%23ffb070'><ellipse cx='16' cy='20' rx='6.5' ry='5.5'/><circle cx='8' cy='14' r='2.8'/><circle cx='13' cy='9' r='2.9'/><circle cx='19' cy='9' r='2.9'/><circle cx='24' cy='14' r='2.8'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--tub:#0a7c76;--deep:#075e5a;--milk:#fff5e8;--ink:#20201f;--wall:#2b2a2a;--neon:#ff7a2b;--soft:#6a625a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Geologica,system-ui,sans-serif;color:var(--ink);background:var(--milk)}
+button,select,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+h1,h2{font-weight:800;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+#hero{position:relative;height:max(100svh,660px);max-height:1000px;overflow:hidden;color:var(--milk);background:var(--tub);display:grid;grid-template:auto 1fr auto/minmax(380px,1fr) 1.25fr;grid-template-areas:"top top" "say spot" "pan spot";padding:0 max(32px,calc((100vw - 1180px)/2)) 32px;-webkit-user-select:none;user-select:none}
+#dog,#fluff{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fluff{z-index:2}
+#hero.hover,#hero.combing{cursor:none}
+#brush{position:absolute;left:-46px;top:-26px;width:92px;z-index:3;pointer-events:none;opacity:0;transition:opacity .18s;filter:drop-shadow(0 8px 8px #0006)}
+#brush.on{opacity:1}
+header{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;position:relative;z-index:4}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;font-weight:500;padding:8px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.say{grid-area:say;align-self:start;padding-top:clamp(10px,5vh,56px);position:relative;z-index:1;pointer-events:none}
+h1{font-size:clamp(40px,5vw,72px)}
+.say p{margin-top:18px;max-width:25em;font-size:18px}
+#spot{grid-area:spot;margin-bottom:-32px;pointer-events:none}
+.tools{display:flex;align-items:center;gap:10px;margin-top:22px;pointer-events:auto;flex-wrap:wrap}
+.tools button{border:2px solid var(--milk);background:var(--tub);color:var(--milk);border-radius:99px;padding:9px 18px;font-weight:500;cursor:pointer;min-height:44px}
+.tools button:hover{background:var(--milk);color:var(--deep)}
+.meter{flex:1 1 100%;font-weight:500;min-height:1.5em}
+
+.panel{grid-area:pan;position:relative;z-index:4;background:var(--milk);color:var(--ink);border-radius:22px;padding:20px 22px 22px;-webkit-user-select:auto;user-select:auto}
+.panel label.t{display:block;font-weight:500;margin-bottom:6px}
+.sel{position:relative}
+.sel::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select,input[type=text],input[type=date]{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:10px 16px;font-weight:500}
+select{appearance:none;padding-right:46px;cursor:pointer}
+.panel select{font-size:21px;font-weight:700}
+.serv{display:grid;margin:12px 0 16px;border:0;padding:0}
+.serv label{display:flex;align-items:baseline;gap:12px;padding:9px 0;cursor:pointer;border-bottom:1px solid #20201f26}
+.serv input{accent-color:#c94f0c;width:19px;height:19px;align-self:center;flex:none}
+.serv b{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.serv label:has(:checked){font-weight:700}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--neon);color:#231204;font-weight:700;text-decoration:none;cursor:pointer;text-align:center;padding:10px 18px}
+.go:hover{background:#ff9150}
+.go:active{transform:translateY(1px)}
+
+.incl{padding:104px 0 96px}
+h2{font-size:clamp(32px,4.2vw,56px)}
+.incl dl{margin-top:44px;border-top:3px solid var(--ink)}
+.incl dl>div{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:12px 40px;padding:24px 0;border-bottom:1px solid #20201f40}
+.incl dt{font-weight:700;font-size:25px;letter-spacing:-.02em;line-height:1.2}
+.incl dd{margin:0;max-width:38em}
+
+.all{background:#ffd9b3;padding:96px 0}
+.all p{margin-top:14px;max-width:36em}
+.cols{columns:3;column-gap:44px;margin-top:40px}
+.cols section{break-inside:avoid;margin-bottom:34px}
+.cols section.long{break-inside:auto}
+.cols h3{font-size:18px;font-weight:700;padding-bottom:8px;border-bottom:3px solid var(--ink);break-after:avoid}
+.cols button{display:flex;width:100%;gap:14px;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #20201f33;background:none;padding:9px 0;min-height:42px;cursor:pointer;break-inside:avoid}
+.cols button:hover{color:#8f3300}
+.cols span{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}
+
+.book{padding:104px 0}
+.book .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.book p{margin-top:18px;max-width:28em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .w{grid-column:1/-1}
+form label.t,form legend{display:block;font-weight:500;margin-bottom:6px}
+fieldset{border:0;padding:0;min-width:0}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:52px;border:2px solid var(--ink);border-radius:14px;font-weight:500;background:#fff}
+.pick :checked+span{background:var(--tub);border-color:var(--tub);color:#fff}
+.pick :focus-visible+span{outline:3px solid var(--neon);outline-offset:3px}
+.pick :disabled{cursor:not-allowed}
+.pick :disabled+span{border:2px dashed #20201f55;background:none;color:var(--soft);text-decoration:line-through;font-weight:400}
+.pick :not(:disabled):not(:checked)+span:hover{background:#d9efec}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.near{border:0;background:none;padding:10px 0;margin-top:4px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:5px;cursor:pointer;text-align:left}
+.near:hover{color:var(--deep)}
+.chk{display:flex;gap:12px;align-items:center;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--tub);flex:none}
+.sum{border-top:3px solid var(--ink);padding-top:16px;font-weight:700;font-size:21px;line-height:1.3;display:flex;justify-content:space-between;gap:20px}
+textarea{width:100%;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:12px 16px;resize:vertical}
+#msg{min-height:1.5em;font-weight:500}
+
+.wall{background:linear-gradient(#0000,#0003),var(--wall);color:#f3ece4;padding:112px 0 0;position:relative}
+.wall .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:end;padding-bottom:88px}
+.sign{font-weight:500;font-size:clamp(46px,8.4vw,118px);line-height:.98;letter-spacing:-.02em;color:#fff1dc;text-shadow:0 0 .05em #ffb35c,0 0 .14em var(--neon),0 0 .42em #ff5a00b0}
+.wall address{font-style:normal;font-size:21px;line-height:1.45}
+.wall address a{display:inline-block;margin-top:14px;font-weight:700;text-underline-offset:6px;padding:6px 0}
+footer{border-top:1px solid #fff3;padding:22px 0 30px;font-size:15px;color:#cfc6bc}
+.nogl #spot::after{content:"";display:block}
+
+@media (max-width:860px){
+ .wrap{padding:0 20px}
+ #hero{height:auto;max-height:none;grid-template:auto auto min(104vw,54svh) auto/minmax(0,1fr);grid-template-areas:"top" "say" "spot" "pan";padding:0 20px 20px}
+ #spot{margin:0 -20px -44px}
+ header{padding:14px 0 10px}
+ nav{gap:18px}nav a:first-child{display:none}
+ h1{font-size:clamp(33px,9.6vw,46px)}
+ .say p{margin-top:10px;font-size:16px}
+ .say{padding-top:0}
+ .tools{margin-top:12px;gap:8px}
+ .tools button{padding:8px 15px}
+ .meter{order:2}
+ .panel{padding:16px 16px 18px}
+ .incl,.all,.book{padding:72px 0}
+ .incl dl{margin-top:30px}
+ .incl dl>div{grid-template-columns:1fr;padding:20px 0}
+ .cols{columns:1}
+ .book .wrap,.wall .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+ .wall{padding-top:80px}.wall .wrap{padding-bottom:64px}
+}
+@media (min-width:861px) and (max-width:1080px){.cols{columns:2}#hero{grid-template-columns:minmax(340px,1fr) 1.1fr}}
+@media (max-width:420px){form{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section id="hero" aria-label="Собака, яку можна розчесати">
+  <canvas id="dog" role="img" aria-label="Кудлата собака, очі сховані під чубчиком"></canvas>
+  <canvas id="fluff" aria-hidden="true"></canvas>
+  <svg id="brush" viewBox="0 0 92 150" aria-hidden="true"><path d="M37 50h18l5 84a14 14 0 0 1-28 0z" fill="#2b2a2a"/><path d="M42 62h8l2 62a6 6 0 0 1-12 0z" fill="#4a4746"/><rect x="4" y="6" width="84" height="46" rx="14" fill="#ff7a2b"/><rect x="11" y="12" width="70" height="33" rx="9" fill="#ffa569"/><g fill="#7c3208"><circle cx="21" cy="21" r="2"/><circle cx="33" cy="21" r="2"/><circle cx="46" cy="21" r="2"/><circle cx="59" cy="21" r="2"/><circle cx="71" cy="21" r="2"/><circle cx="27" cy="29" r="2"/><circle cx="40" cy="29" r="2"/><circle cx="52" cy="29" r="2"/><circle cx="65" cy="29" r="2"/><circle cx="21" cy="37" r="2"/><circle cx="33" cy="37" r="2"/><circle cx="46" cy="37" r="2"/><circle cx="59" cy="37" r="2"/><circle cx="71" cy="37" r="2"/></g></svg>
+  <header>
+    <a class="logo" href="#hero">Mars Groom</a>
+    <nav><a href="#incl">Що входить</a><a href="#all">Ціни</a><a href="#book">Запис</a></nav>
+  </header>
+  <div class="say">
+    <h1>Там, під чубом, хтось є</h1>
+    <p id="lead">Проведіть щіткою по шерсті. З рештою ковтунів впораємося ми.</p>
+    <div class="tools">
+      <button type="button" id="comb">Розчесати за мене</button>
+      <button type="button" id="shake">Струсити</button>
+      <div class="meter" id="meter" aria-live="polite"></div>
+    </div>
+  </div>
+  <div id="spot"></div>
+  <div class="panel">
+    <label class="t" for="breed">Хто до нас прийде?</label>
+    <div class="sel"><select id="breed"></select></div>
+    <fieldset class="serv" id="serv" aria-label="Послуга"></fieldset>
+    <a class="go" href="#book" id="goBook">Записатися</a>
+  </div>
+</section>
+
+<section class="incl" id="incl"><div class="wrap">
+  <h2>Що входить у догляд</h2>
+  <dl>
+    <div><dt>Купання</dt><dd>Миття професійною косметикою, кондиціонування, ретельне промивання, сушіння та фінальне розчісування.</dd></div>
+    <div><dt>Гігієна</dt><dd>Вуха, очі, кігті, інтимна зона й лапи, а ще купання, сушіння та розчісування. Зручно між стрижками, коли ковтуни вже збираються.</dd></div>
+    <div><dt>Комплекс</dt><dd>Усе з гігієни та повна стрижка: за породою або так, як любите ви.</dd></div>
+    <div><dt>Тримінг</dt><dd>Для жорсткошерстих. Ручний стрипінг, купання, гігієна та стрижка за породою.</dd></div>
+  </dl>
+</div></section>
+
+<section class="all" id="all"><div class="wrap">
+  <h2>Комплекс для кожної породи</h2>
+  <p>Натисніть на породу, і собака нагорі перетвориться на неї, а поруч з’являться всі ціни.</p>
+  <div class="cols" id="cols"></div>
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+  <div><h2>Запис у Direct</h2>
+  <p>Заповніть кілька полів. Ми складемо повідомлення, вам лишиться вставити його в чат салону. Салон підтвердить запис у чаті.</p></div>
+  <form id="form" novalidate>
+    <div class="w sum"><span id="sName"></span><span id="sPrice"></span></div>
+    <div><label class="t" for="pet">Кличка</label><input type="text" id="pet" maxlength="40" autocomplete="off"></div>
+    <div><label class="t" for="day">День</label><input type="date" id="day"></div>
+    <fieldset class="w" id="slots"><legend id="slotsT">Вільний час</legend><div class="pick" id="pick"></div>
+      <button type="button" class="near" id="near" hidden></button></fieldset>
+    <label class="w chk"><input type="checkbox" id="first"> Це наш перший грумінг</label>
+    <div class="w"><button class="go" type="submit">Скопіювати й відкрити Direct</button></div>
+    <div class="w" id="msg" role="status"></div>
+    <div class="w"><textarea id="copy" readonly hidden rows="7" aria-label="Текст запису"></textarea></div>
+  </form>
+</div></section>
+
+<section class="wall"><div class="wrap">
+  <div class="sign" aria-hidden="true">Грумінг салон</div>
+  <address>Харків, провулок Отакара Яроша, 18Г<br><a href="https://www.google.com/maps/search/?api=1&query=Mars%20Groom%20%D0%A5%D0%B0%D1%80%D0%BA%D1%96%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B2%D1%83%D0%BB%D0%BE%D0%BA%20%D0%9E%D1%82%D0%B0%D0%BA%D0%B0%D1%80%D0%B0%20%D0%AF%D1%80%D0%BE%D1%88%D0%B0%2018%D0%93" target="_blank" rel="noopener">Прокласти маршрут</a><br><a href="tel:+380951180811">095 118 08 11</a><br><a href="https://www.instagram.com/mars.groom/" target="_blank" rel="noopener">Instagram салону</a></address>
+</div>
+<footer><div class="wrap">Це приклад сайту від студії «Вкладка», не офіційна сторінка салону. Ціни взяті з прайсу в сторис Mars Groom, він міг змінитися. Вільні години показані для прикладу. Собака намальована умовно.</div></footer>
+</section>
+
+<script src="dog.js?v=12"></script>
+<script>
+const $ = id => document.getElementById(id), H = 'Гігієна', K = 'Комплекс', B = 'Купання';
+const t3 = (n, l, h, k, b) => ({ n, l, p: [[K, k], [H, h], [B, b]] }), t1 = (n, l, k) => ({ n, l, p: [[K, k]] }), tr = (n, l, c, t) => ({ n, l, p: [['Комплекс зі стрижкою', c], ['Комплекс із тримінгом', t]] });
+const DATA = [
+ ['Маленькі та середні', [
+  t3('Мальтіпу до 4 кг','maltipooS',950,1300,800), t3('Мальтіпу від 4 кг','maltipoo',1200,1450,900), t3('Той-пудель до 4 кг','toyS',1000,1350,850), t3('Той-пудель від 4 кг','toy4',1250,1450,900),
+  t3('Карликовий пудель','dwarf',1100,1450,700), t3('Малий пудель','small',1250,1550,900), t3('Йоркширський тер’єр','york',1000,1200,600), t3('Ши-тцу','shihtzu',1100,1400,750), t3('Кавапу','cavapoo',1200,1450,800),
+  t3('Померанський шпіц до 3 кг','pom',1100,1300,750), t3('Німецький шпіц','spitz',1100,1450,800), t3('Японський шпіц','spitzJ',1200,1450,750), t3('Мальтійська болонка до 3 кг','malteseS',1000,1250,650), t3('Мальтійська болонка від 3 кг','maltese',1200,1350,700),
+  t3('Пекінес','peke',1000,1200,800), t3('Бішон фризе','bichon',1200,1450,900), t3('Американський кокер-спанієль','cockerA',1200,'1300–1700',850), t3('Англійський кокер-спанієль','cockerE',1200,'1300–1700',850),
+  t3('Китайська чубата','powder',950,1100,'600–800'), t3('Кавалер-кінг-чарльз-спанієль','cavalier',1100,1200,800), t3('Лабрадудель до 14 кг','doodleS',1300,1500,950), t3('Лабрадудель від 14 кг','doodle',1350,1750,1100)]],
+ ['Гладкошерсті та інші', [
+  t1('Бігль','beagle',1100), t1('Такса','dachs',1000), t1('Мопс','pug',950), t1('Шелті','sheltie',1250), t1('Той-тер’єр','toyT',850), t1('Чихуахуа','chi','850–950'), t1('Коргі','corgi','1150–1200'), t1('Джек-рассел','jack',1000), t1('Папільйон','papillon',900),
+  t1('Китайська чубата, гола','hairless',900), t1('Французький бульдог','frenchie',1000), t1('Англійський бульдог','bulldog',1150), t1('Цвергпінчер','pinscher',950), t1('Пті-брабансон','petit',950), t1('Бультер’єр','bullT','1000–1200')]],
+ ['Жорсткошерсті', [
+  tr('Вест-хайленд-уайт-тер’єр','westie',1300,1600), tr('Різеншнауцер','riesen',1300,1600), tr('Цвергшнауцер','zwerg',1300,1600), tr('Мітельшнауцер','mittel',1200,1600), tr('Скотч-тер’єр','scottie',1050,1400), tr('Фокстер’єр','fox',1050,1500), tr('Грифон','griffon',1050,1300)]],
+ ['Метиси', [
+  t1('Метис до 7 кг, гладкошерстий','mixS1',1050), t1('Метис до 7 кг, довгошерстий','mixL1',1250), t1('Метис до 16 кг, гладкошерстий','mixS2',1300), t1('Метис до 16 кг, довгошерстий','mixL2',1450), t1('Метис від 16 кг, гладкошерстий','mixS3',1400), t1('Метис від 16 кг, довгошерстий','mixL3',1550)]],
+ ['Коти', [ t1('Кіт або кішка','cat',1300) ]]
+];
+const list = DATA.flatMap(g => g[1]), uah = p => p + ' грн';
+let cur = list[0], srv = 0, look = 'maltipooS';
+$('breed').innerHTML = DATA.map(g => `<optgroup label="${g[0]}">${g[1].map(b => `<option value="${list.indexOf(b)}">${b.n}</option>`).join('')}</optgroup>`).join('');
+$('cols').innerHTML = DATA.map(g => `<section class="${g[1].length > 10 ? 'long' : ''}"><h3>${g[0]}</h3>${g[1].map(b => `<button type="button" data-i="${list.indexOf(b)}">${b.n}<span>${uah(b.p[0][1])}</span></button>`).join('')}</section>`).join('');
+
+const sum = () => { $('sName').textContent = cur.n + ', ' + cur.p[srv][0].toLowerCase(); $('sPrice').textContent = uah(cur.p[srv][1]); $('sPrice').style.whiteSpace = 'nowrap'; };
+function choose(i, init) {
+  cur = list[i]; srv = 0; $('breed').value = i;
+  $('serv').innerHTML = cur.p.map((p, k) => `<label><input type="radio" name="srv" value="${k}" ${k ? '' : 'checked'}>${p[0]}<b>${uah(p[1])}</b></label>`).join('');
+  sum(); if (!init && cur.l !== look) { Dog.set(cur.l); $('meter').textContent = ''; } look = cur.l;
+  $('dog').setAttribute('aria-label', cur.n + ', умовний малюнок');
+}
+$('breed').onchange = e => choose(+e.target.value);
+$('serv').onchange = e => { srv = +e.target.value; sum(); };
+$('cols').onclick = e => { const b = e.target.closest('button'); if (b) { choose(+b.dataset.i); $('hero').scrollIntoView(); $('breed').focus({ preventScroll: true }); } };
+
+let shown = -1;
+Dog.on({ progress(p, done) { if (done) return; const k = Math.floor(Math.max(0, p) / .74 * 10) * 10; if (k !== shown) { shown = k; if (k >= 10 && k < 100) $('meter').textContent = `Розчесано на ${k}%`; } },
+  done() { $('meter').textContent = cur.l === 'cat' ? 'Готово. Кіт робить вигляд, що так і було' : 'А ось і я! Тепер можна й бандану'; } });
+$('comb').onclick = () => Dog.comb();
+$('shake').onclick = () => { Dog.shake(); shown = -1; $('meter').textContent = ''; };
+if (!Dog.ok) document.querySelector('.tools').hidden = true, $('lead').textContent = 'Оберіть породу, і побачите ціну догляду.';
+
+const pad = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, tm = new Date(); tm.setDate(tm.getDate() + 1);
+$('day').min = iso(new Date()); $('day').value = iso(tm);
+
+/* Розклад. Салон працює щодня 10:00–20:00. Зайняті години тут умовні: на справжньому сайті їх дає графік салону. */
+const SLOTS = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30'];
+const taken = (d, i) => { if (d.slice(5) === '12-31') return true; let h = 0; for (const c of d + i) h = (h * 31 + c.charCodeAt(0)) % 9973; return h % 9 < 5; };
+const free = d => { const n = new Date(), today = iso(n), now = `${pad(n.getHours() + 1)}:${pad(n.getMinutes())}`; return SLOTS.map((t, i) => d >= today && !taken(d, i) && (d > today || t > now)); };
+const nice = d => new Date(d + 'T12:00').toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' });
+const picked = () => document.querySelector('[name=time]:checked')?.value;
+function slots(keep) {
+  const d = $('day').value, near = $('near'); near.hidden = true;
+  if (!d || d < $('day').min) { $('slotsT').textContent = 'Вільний час'; $('pick').innerHTML = ''; return; }
+  const f = free(d);
+  $('slotsT').textContent = f.some(Boolean) ? 'Вільний час, ' + nice(d) : 'На цей день усе зайнято';
+  $('pick').innerHTML = SLOTS.map((t, i) => `<label><input type="radio" name="time" value="${t}" ${f[i] ? '' : 'disabled'} ${f[i] && keep === t ? 'checked' : ''}><span>${t}</span>${f[i] ? '' : '<i class="vh">зайнято</i>'}</label>`).join('');
+  if (!f.some(Boolean)) { const n = new Date(d + 'T12:00'); for (let k = 0; k < 60; k++) { n.setDate(n.getDate() + 1); const x = iso(n), i = free(x).indexOf(true); if (i >= 0) { near.textContent = `Найближче вільне: ${nice(x)}, ${SLOTS[i]}`; near.hidden = false; near.onclick = () => { $('day').value = x; slots(SLOTS[i]); $('msg').textContent = ''; document.querySelector('[name=time]:checked').focus(); }; break; } } }
+}
+$('day').onchange = () => { $('msg').textContent = ''; slots(picked()); };
+$('pick').onchange = () => $('msg').textContent = '';
+slots();
+$('form').onsubmit = async e => {
+  e.preventDefault(); const d = $('day').value;
+  if (!d || d < $('day').min) { $('msg').textContent = 'Оберіть день, від сьогодні й далі.'; $('day').focus(); return; }
+  const time = picked();
+  if (!time || !free(d)[SLOTS.indexOf(time)]) { slots(); $('msg').textContent = free(d).some(Boolean) ? 'Оберіть вільний час.' : 'На цей день усе зайнято, оберіть інший.'; (document.querySelector('[name=time]:not(:disabled)') || $('day')).focus(); return; }
+  const [y, m, dd] = d.split('-'), pet = $('pet').value.trim();
+  const text = ['Добрий день! Хочу записатися на грумінг.', `${cur.n}${pet ? ', ' + pet : ''}`, `${cur.p[srv][0]}, ${uah(cur.p[srv][1])}`, `${dd}.${m}.${y} о ${time}`, $('first').checked ? 'Це наш перший грумінг.' : ''].filter(Boolean).join('\n');
+  let ok = true; const c = $('copy');
+  try { await navigator.clipboard.writeText(text); } catch { c.value = text; c.hidden = false; c.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } c.hidden = ok; }
+  $('msg').textContent = ok ? 'Текст скопійовано. Вставте його в чат салону.' : 'Скопіюйте текст нижче й надішліть салону в Direct.';
+  if (ok) window.open('https://ig.me/m/mars.groom', '_blank', 'noopener');
+};
+choose(0, true);
+</script>
+</body>
+</html>
