@@ -34,6 +34,7 @@ window.DISH_INFO = {
 };
 
 window.EN = {
+  "пн-пт": "Mon-Fri", "сб-нд": "Sat-Sun",
   "Проведіть по каві: її можна помішати": "Swipe across the coffee to stir it",
   "Піцерія": "Pizzeria", "Бістро": "Bistro", "Кав’ярня": "Coffee shop", "Азійська кухня": "Asian kitchen", "Рослинна кухня": "Plant-based kitchen",
   "Піца з дров’яної печі, паста й десерти. Оберіть страви та столик ще вдома.": "Wood-fired pizza, pasta and desserts. Pick your dishes and table before you leave home.",

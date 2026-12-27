@@ -18,7 +18,7 @@ img{display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px;width:100%}
-h1,h2{font-family:var(--display),system-ui,sans-serif;line-height:1.05;text-wrap:balance;overflow-wrap:anywhere}
+h1,h2{font-family:var(--display),system-ui,sans-serif;font-weight:var(--w,700);line-height:1.05;text-wrap:balance;overflow-wrap:anywhere}
 h1{font-size:clamp(34px,min(12vw,calc(min(100vw - 40px,1160px) / var(--len,8) * 1.12)),150px)}
 h2{font-size:clamp(30px,5vw,56px);margin-bottom:28px}
 h3{font-size:19px;font-weight:600;line-height:1.3}
@@ -41,7 +41,8 @@ header .top{position:absolute;z-index:2;top:0;left:0;right:0;padding-top:20px!im
 .btn.ghost{background:transparent;border-color:#fff;color:#fff}
 .btn.ghost:hover{background:rgba(255,255,255,.16);filter:none}
 #cup{position:absolute;inset:0;width:100%;height:100%;display:block}
-.live{background:var(--accent);min-height:min(94svh,900px);align-items:center;touch-action:pan-y}
+#decor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.live{background:var(--night,var(--accent));min-height:min(94svh,900px);align-items:center;touch-action:pan-y}
 .live::after{content:none}
 .live .wrap{pointer-events:none}
 .live .wrap a,.live .wrap button{pointer-events:auto}
@@ -57,6 +58,23 @@ header .top{position:absolute;z-index:2;top:0;left:0;right:0;padding-top:20px!im
 .drinks [aria-pressed=true]{background:#fff;color:var(--accent);border-color:#fff}
 .stir{margin-top:22px;font-weight:600}
 #mine{width:100%;max-width:440px;height:340px;border-radius:12px;margin-bottom:20px;display:block;touch-action:pan-y}
+.fest main::before,.fest #book::before,.fest .contacts::before{content:"";display:block;height:63px;background:var(--stitch) center/72px 63px repeat-x}
+.fest main::before{margin-top:18px}
+.fest .live .place{font:400 clamp(24px,3vw,38px)/1.15 var(--display),sans-serif;margin-bottom:18px;color:#ffd9a0;text-wrap:balance}
+.fest .live .lead{font-size:clamp(18px,1.7vw,22px)}
+.fest #book,.fest .contacts{padding-top:14px}
+.fest #book h2,.fest .contacts h2{margin-top:44px}
+.fest .cat{padding-top:44px}
+#dhint{margin-bottom:12px}
+.table{display:grid;grid-template-columns:.85fr 1.15fr;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(90,20,15,.13)}
+.table>img{width:100%;height:100%;min-height:0;object-fit:cover}
+.table .side{padding:clamp(24px,4vw,56px)}
+.table h2{margin-bottom:12px;color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:4px 18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0;padding-bottom:0}
+.row b{font-weight:600;font-size:20px;white-space:nowrap}
+.grid.n4{grid-template-columns:repeat(4,1fr)}
+.n4 .pic{aspect-ratio:4/5}
 nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:3}
 nav .wrap{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
 nav a{padding:15px 0;white-space:nowrap;text-decoration:none;font-weight:600}
@@ -113,7 +131,7 @@ input{width:100%;padding:12px 14px;border:1px solid var(--soft);border-radius:8p
 .owner{background:#111;color:#fff}
 .owner .wrap{display:grid;grid-template-columns:auto 1fr;gap:32px 72px;align-items:center}
 .tent{background:var(--accent);color:var(--on);padding:28px;border-radius:12px;width:280px;text-align:center;font-weight:600;transform:rotate(-3deg)}
-.tent b{display:block;font:800 28px/1.1 var(--display),system-ui,sans-serif;margin-bottom:16px;overflow-wrap:anywhere}
+.tent b{display:block;font:var(--w,800) 28px/1.1 var(--display),system-ui,sans-serif;margin-bottom:16px;overflow-wrap:anywhere}
 .tent img{width:100%;background:#fff;padding:14px;border-radius:6px;margin-bottom:14px;image-rendering:pixelated}
 .owner ul{padding-left:22px;font-size:19px;max-width:46ch}
 .owner li{margin-bottom:12px}
@@ -142,6 +160,9 @@ dialog h2{font-size:32px;margin-bottom:12px}
  .gal{grid-template-columns:1fr 1fr;grid-template-rows:240px 150px}.gal img:first-child{grid-row:auto;grid-column:span 2}
  .tent{margin:0 auto}
  .live{align-items:flex-end;min-height:0}.live .text{padding-top:calc(min(100vw,560px) + 84px);padding-bottom:36px}.live .text>*{max-width:none}
+ .table{grid-template-columns:1fr}.table>img{height:220px}.row{gap:2px 12px}.grid.n4{grid-template-columns:1fr}.n4 .pic{aspect-ratio:4/3}
+ .fest .live .place{font-size:25px;margin-bottom:10px}
+ .drinks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:0 20px}.drinks button{flex:none}
  .live .lead{font-size:19px;margin-bottom:20px}.live .place{margin-bottom:6px}.drinks{margin-bottom:16px}.drinks button{padding:8px 12px;font-size:15px}
 }
 @media(max-width:480px){.fields{grid-template-columns:1fr}.floor{gap:0 6px}.hall{padding:36px 10px}.tbl small{font-size:12px}}
@@ -150,7 +171,7 @@ dialog h2{font-size:32px;margin-bottom:12px}
 </head>
 <body>
 <div class="demo" id="demo" data-t="Демо-версія: страви, ціни та фото наведені для прикладу" hidden></div>
-<header id="top"><img id="hero" alt=""><canvas id="cup" aria-hidden="true" hidden></canvas>
+<header id="top"><img id="hero" alt=""><canvas id="cup" aria-hidden="true" hidden></canvas><canvas id="decor" aria-hidden="true" hidden></canvas>
  <div class="wrap top"><span id="status"></span><a id="lang" href="#"></a></div>
  <div class="wrap text"><p class="place" id="place"></p><h1 id="name"></h1><p class="lead" id="lead"></p>
  <div class="drinks" id="drinks" hidden></div>
@@ -158,15 +179,15 @@ dialog h2{font-size:32px;margin-bottom:12px}
 </header>
 <nav><div class="wrap" id="nav"></div></nav>
 <main>
-<section class="feature"><img id="fimg" alt=""><div><strong id="ftitle"></strong><h2 id="fname"></h2><p id="ftext"></p><button class="btn" id="fadd" type="button"></button></div></section>
+<section class="feature" id="feature"><img id="fimg" alt=""><div><strong id="ftitle"></strong><h2 id="fname"></h2><p id="ftext"></p><button class="btn" id="fadd" type="button"></button></div></section>
 <div class="wrap" id="cats"></div>
-<section><div class="wrap"><h2 data-t="Атмосфера"></h2><div class="gal" id="gallery"></div></div></section>
+<section><div class="wrap"><h2 id="gtitle" data-t="Атмосфера"></h2><div class="gal" id="gallery"></div></div></section>
 <section class="tint" id="book"><div class="wrap"><h2 id="btitle"></h2>
  <div class="opts" id="mode"></div>
  <form id="form" novalidate class="book">
   <div>
    <fieldset id="fguests"><legend data-t="Кількість гостей"></legend><div class="opts" id="guests"></div></fieldset>
-   <fieldset><legend data-t="День"></legend><div class="opts" id="day"></div></fieldset>
+   <fieldset><legend data-t="День"></legend><p class="note" id="dhint" hidden></p><div class="opts" id="day"></div></fieldset>
    <fieldset><legend data-t="Час"></legend><div class="opts" id="time"></div></fieldset>
   </div>
   <div>
@@ -202,13 +223,16 @@ dialog h2{font-size:32px;margin-bottom:12px}
  <fieldset id="dopt"><legend data-t="Оберіть варіант"></legend><div class="opts" id="dlist"></div></fieldset>
  <button class="btn" id="dadd" type="button"></button><button class="plain" id="dclose" type="button" data-t="Закрити"></button></div>
 </dialog>
-<script src="config.js?v=4"></script>
-<script src="extras.js?v=4"></script>
-<script src="cup.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="extras.js?v=5"></script>
+<script src="cup.js?v=5"></script>
+<script src="fest.js?v=5"></script>
 <script>
 const S = window.SITE, q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
-for (const k of ['name', 'city']) if (q.get(k)) S[k] = q.get(k).slice(0, 40);
 const styleName = Object.hasOwn(STYLES, q.get('style') || '') ? q.get('style') : S.style, T = STYLES[styleName];
+Object.assign(S, T.site);
+for (const k of ['name', 'city']) if (q.get(k)) S[k] = q.get(k).slice(0, 40);
+const openAt = day => [0, 6].includes(day) && S.openWeekend || S.open, clock = x => `${Math.floor(x)}:${pad(Math.round(x % 1 * 60))}`;
 const lang = q.get('lang') === 'en' ? 'en' : 'uk';
 const t = s => lang === 'en' && EN[s] || s;
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
@@ -221,7 +245,15 @@ const weight = s => { const [n, u] = s.split(' '); return `${n} ${t(u)}`; };
 document.documentElement.lang = lang;
 for (const [k, v] of Object.entries(T.colors)) document.documentElement.style.setProperty('--' + k, v);
 document.documentElement.style.setProperty('--display', `"${T.family}"`);
-const font = el('link'); font.rel = 'stylesheet'; font.href = `https://fonts.googleapis.com/css2?family=${T.font}&display=swap`; document.head.append(font);
+if (T.weight) document.documentElement.style.setProperty('--w', T.weight);
+if (S.demo) { const m = el('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.append(m); }
+if (T.demoText) $('demo').dataset.t = T.demoText;
+if (T.galleryTitle) $('gtitle').dataset.t = T.galleryTitle;
+if (T.fest) {
+  document.documentElement.classList.add('fest'); $('feature').hidden = true; $('stir').dataset.t = 'Проведіть по чашці: напій можна помішати';
+  document.documentElement.style.setProperty('--night', T.night); document.documentElement.style.setProperty('--stitch', stitch(T.colors.accent));
+}
+const font = el('link'); font.rel = 'stylesheet'; font.href = `https://fonts.googleapis.com/css2?family=${T.font}&display=swap`; const fontReady = new Promise(r => { font.onload = font.onerror = r; }); document.head.append(font);
 document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
 
 const other = new URL(location.href); other.searchParams.set('lang', lang === 'en' ? 'uk' : 'en'); other.hash = '';
@@ -230,12 +262,12 @@ document.title = `${S.name}: ${t(T.kind)}, ${t(S.city)}`;
 $('demo').hidden = !S.demo;
 const showPhoto = () => { $('hero').hidden = false; $('hero').src = innerWidth < 700 ? photo(T.hero, 900, 1400) : photo(T.hero, 1920, 1200); };
 if (!T.cup) showPhoto();
-$('place').textContent = `${t(T.kind)}, ${t(S.city)}`;
+$('place').textContent = T.fest && newYearText(lang) || `${t(T.kind)}, ${t(S.city)}`;
 $('name').textContent = S.name; $('name').style.setProperty('--len', Math.max(...S.name.split(/\s+/).map(w => w.length), 4));
 $('lead').textContent = t(T.tagline);
 {
-  const now = new Date(), h = now.getHours(), open = !S.closedDays.includes(now.getDay()) && h >= S.open && h < S.close;
-  $('status').textContent = open ? `${t('Зараз відчинено до')} ${S.close}:00` : `${t('Зараз зачинено. Відчиняємо о')} ${S.open}:00`;
+  const now = new Date(), h = now.getHours() + now.getMinutes() / 60, day = now.getDay(), open = !S.closedDays.includes(day) && h >= openAt(day) && h < S.close;
+  $('status').textContent = open ? `${t('Зараз відчинено до')} ${clock(S.close)}` : `${t('Зараз зачинено. Відчиняємо о')} ${clock(openAt(h < S.close ? day : (day + 1) % 7))}`;
   $('status').classList.toggle('open', open);
 }
 
@@ -251,7 +283,7 @@ function change(key, by) {
   const n = Math.max(0, Math.min(20, (cart[key] || 0) + by));
   if (n) cart[key] = n; else delete cart[key];
   try { sessionStorage.setItem(store, JSON.stringify(cart)); } catch {}
-  refresh();
+  refresh(); renderDays();
 }
 let ordering = false;
 function refresh() {
@@ -273,7 +305,7 @@ function refresh() {
 // Картка страви
 function openDish(d) {
   const i = dishes.indexOf(d), list = choices(d); let o = 0;
-  $('dimg').src = photo(d.photo, 900, 640); $('dimg').alt = t(d.name);
+  $('dimg').hidden = !d.photo; if (d.photo) $('dimg').src = photo(d.photo, 900, 640); $('dimg').alt = t(d.name);
   $('dname').textContent = t(d.name); $('dtext').textContent = `${t(d.text)}. ${weight(d.weight)}`;
   const has = info(d).has;
   $('dhas').textContent = has ? `${t('Містить:')} ${has.split(', ').map(t).join(', ')}` : '';
@@ -299,6 +331,13 @@ function addButton(d) {
 T.menu.forEach((cat, i) => {
   const a = el('a', '', t(cat.title)); a.href = '#cat' + i; $('nav').append(a);
   const box = el('div', 'cat'), grid = el('div', 'grid n' + cat.items.length); box.id = 'cat' + i;
+  if (cat.photo) {
+    // Меню-картка без фото страв
+    const card = el('div', 'table'), img = el('img'), side = el('div', 'side'); img.src = photo(cat.photo, 900, 1100); img.alt = ''; img.loading = 'lazy';
+    side.append(el('h2', '', t(cat.title)), el('p', 'note', t(cat.note)));
+    cat.items.forEach(d => { const row = el('div', 'row'), name = el('div'); name.append(el('h3', '', t(d.name)), el('span', 'note', (d.text ? t(d.text) + ', ' : '') + weight(d.weight))); row.append(name, el('b', '', uah(d.price)), addButton(d)); side.append(row); });
+    card.append(img, side); box.append(card); $('cats').append(box); return;
+  }
   cat.items.forEach(d => {
     const card = el('article', 'dish'), pic = button('pic', '', () => openDish(d)), img = el('img'), body = el('div', 'body'), low = el('div', 'low'), price = el('div');
     img.src = photo(d.photo, 800, 600); img.alt = ''; img.loading = 'lazy'; pic.append(img); pic.setAttribute('aria-label', t(d.name));
@@ -310,10 +349,12 @@ T.menu.forEach((cat, i) => {
 });
 const nb = el('a', '', t('Замовлення')); nb.href = '#book'; $('nav').append(nb);
 
+if (T.feature) {
 const star = dishes.find(d => d.name === T.feature.dish);
 $('fimg').src = photo(star.photo, 1200, 1000); $('fimg').alt = t(star.name);
 $('ftitle').textContent = t(T.feature.title); $('fname').textContent = t(star.name); $('ftext').textContent = t(T.feature.text);
 $('fadd').textContent = `${t('Додати за')} ${uah(star.price)}`; $('fadd').onclick = () => openDish(star);
+}
 T.gallery.forEach((id, n) => { const im = el('img'); im.src = n ? photo(id, 800, 640) : photo(id, 1200, 1000); im.alt = ''; im.loading = 'lazy'; $('gallery').append(im); });
 
 $('bar').onclick = () => $('cart').showModal();
@@ -324,9 +365,9 @@ document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e =
 // Жива чашка на першому екрані (лише стиль, де T.cup). Без WebGL2 лишається фото.
 let cup = null, mine = null, drink = T.cup && dishes.find(d => d.name === T.cup[0]);
 if (T.cup) {
-  const back = () => { $('cup').hidden = $('drinks').hidden = $('hadd').hidden = $('stir').hidden = true; $('act').hidden = false; $('top').classList.remove('live'); showPhoto(); };
+  const back = () => { $('cup').hidden = $('drinks').hidden = $('hadd').hidden = $('stir').hidden = $('decor').hidden = true; $('act').hidden = false; $('top').classList.remove('live'); showPhoto(); };
   $('hero').hidden = true; $('cup').hidden = false; $('top').classList.add('live');
-  cup = makeCup($('cup'), { text: S.name, family: T.family, bg: T.colors.accent, drink: drink.name, zone: $('top'), scroll: true, lost: back,
+  cup = makeCup($('cup'), { text: T.fest ? S.name.toUpperCase() : S.name, family: T.family, ready: fontReady, weight: T.weight, wreath: T.fest, shell: T.shell, bg: T.night || T.colors.accent, drink: drink.name, zone: $('top'), scroll: true, lost: back,
     layout: (w, h) => innerWidth <= 820 ? { x: w / 2, y: 74 + Math.min(w, 560) * .485, r: Math.min(w, 560) * .43, handle: -.75 }
       : { x: w / 2 + Math.min(w, 1200) * .24, y: h * .52, r: Math.min(h * .4, w * .26), handle: -.62 } });
   if (cup) {
@@ -339,6 +380,7 @@ if (T.cup) {
       });
       b.setAttribute('aria-pressed', name === drink.name); return b;
     }));
+    if (T.fest) { $('decor').hidden = false; makeDecor($('decor')); }
     show(); $('hadd').onclick = () => openDish(drink);
     $('drinks').hidden = $('hadd').hidden = $('stir').hidden = false; $('act').hidden = true;
   } else back();
@@ -362,7 +404,7 @@ function options(id, list) {
 function renderMode() {
   const away = pick.mode === 'pickup';
   $('fguests').hidden = $('ftable').hidden = away;
-  $('btitle').textContent = $('act').textContent = t(away ? 'Замовити з собою' : 'Забронювати столик');
+  $('btitle').textContent = $('act').textContent = t(away ? T.bookTitle || 'Замовити з собою' : 'Забронювати столик');
   $('done').hidden = true; $('err').textContent = '';
   refresh();
 }
@@ -379,7 +421,7 @@ function renderTables() {
 }
 function slotsFor(day) {
   const now = new Date(), out = [];
-  for (let m = S.open * 60; m <= (S.close - S.lastBookingBefore) * 60; m += 60) {
+  for (let m = openAt(day.getDay()) * 60; m <= (S.close - S.lastBookingBefore) * 60; m += 60) {
     const at = new Date(day); at.setHours(0, m, 0, 0);
     if (at > now) out.push(`${pad(Math.floor(m / 60))}:${pad(m % 60)}`);
   }
@@ -397,9 +439,18 @@ for (let i = 0; days.length < 7 && i < 30; i++) {
   const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i);
   if (!S.closedDays.includes(d.getDay()) && slotsFor(d).length) days.push(d);
 }
-pick.day = days[0];
-options('day', days.map(d => ({ label: d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'uk-UA', { weekday: 'short', day: 'numeric', month: 'short' }), value: d })));
-renderTimes(); renderTables(); renderMode();
+// Страви з cat.dates можна забрати лише в ці дні
+let shown = '';
+function renderDays() {
+  const dates = Object.keys(cart).map(k => T.menu.find(m => m.items.includes(item(k).d)).dates).filter(Boolean), md = d => `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const fit = days.filter(d => dates.every(x => x.includes(md(d)))), list = fit.length ? fit : days, key = list.map(md).join();
+  $('dhint').hidden = !dates.length || !fit.length; $('dhint').textContent = t('Новорічні страви можна забрати 30 або 31 грудня.');
+  if (key === shown) return;
+  shown = key; if (!list.includes(pick.day)) pick.day = list[0];
+  options('day', list.map(d => ({ label: d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'uk-UA', { weekday: 'short', day: 'numeric', month: 'short' }), value: d })));
+  renderTimes();
+}
+renderDays(); renderTables(); renderMode();
 new IntersectionObserver(e => { ordering = e[e.length - 1].isIntersecting; refresh(); }, { rootMargin: '0px 0px -45% 0px' }).observe($('book'));
 
 $('form').onsubmit = e => {
@@ -420,17 +471,17 @@ $('form').onsubmit = e => {
   $('done').hidden = false;
   // Чашка з ім’ям гостя
   if (cup) {
-    const first = name.split(/\s+/)[0].slice(0, 14);
+    const word = name.split(/\s+/)[0].slice(0, 14), first = T.fest ? word.toUpperCase() : word;
     $('mine').hidden = false;
     if (mine) mine.setText(first);
-    else mine = makeCup($('mine'), { text: first, family: T.family, bg: T.colors.accent, drink: drink.name, layout: (w, h) => ({ x: w / 2, y: h / 2, r: h * .41, handle: -.62 }) });
+    else mine = makeCup($('mine'), { text: first, family: T.family, ready: fontReady, weight: T.weight, wreath: T.fest, shell: T.shell, bg: T.night || T.colors.accent, drink: drink.name, layout: (w, h) => ({ x: w / 2, y: h / 2, r: h * .41, handle: -.62 }) });
     if (!mine) $('mine').hidden = true;
   }
   $('done').focus({ preventScroll: true }); $('done').scrollIntoView({ block: 'center' });
 };
 
 const c = $('contacts');
-c.append(el('p', '', `${t(S.city)}, ${S.address}`), el('p', '', `${t('Працюємо з')} ${S.open}:00 ${t('до')} ${S.close}:00`));
+c.append(el('p', '', `${t(S.city)}, ${S.address}`), el('p', '', S.openWeekend ? `${t('пн-пт')} ${clock(S.open)}–${clock(S.close)}, ${t('сб-нд')} ${clock(S.openWeekend)}–${clock(S.close)}` : `${t('Працюємо з')} ${clock(S.open)} ${t('до')} ${clock(S.close)}`));
 const link = (text, href) => { const p = el('p'), a = el('a', '', text); a.href = href; p.append(a); c.append(p); };
 if (S.phone) link(S.phone, 'tel:' + S.phone.replace(/[^\d+]/g, ''));
 if (S.instagram) link('Instagram', 'https://instagram.com/' + encodeURIComponent(S.instagram));

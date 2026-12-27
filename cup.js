@@ -28,7 +28,7 @@ precision highp float; in vec2 uv; out vec4 o; uniform sampler2D uV,uP,uD,uArt; 
       o=vec4(texture(uV,uv).xy-.5*vec2(r-l,t-b),0.,1.); }`,
     // Зміщення: звідки сюди припливла пінка. Поступово повертається до нуля, і назва складається знову.
     shift: `uniform float uBack; void main(){ vec2 p=uv-uDt*texture(uV,uv).xy; o=vec4((p-uv+texture(uD,p).xy)*exp(-uDt*uBack),0.,1.); }`,
-    draw: `uniform vec2 uC; uniform float uR,uTwist,uPour,uTime,uHandle; uniform vec3 uBg,uDark,uMid,uHalo,uMilk;
+    draw: `uniform vec2 uC; uniform float uR,uTwist,uPour,uTime,uHandle; uniform float uFest; uniform vec3 uShell,uBg,uDark,uMid,uHalo,uMilk;
       float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
       float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
       float fbm(vec2 p){ float s=0.,a=.5; for(int i=0;i<4;i++){ s+=a*ns(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return s; }
@@ -41,13 +41,19 @@ precision highp float; in vec2 uv; out vec4 o; uniform sampler2D uV,uP,uD,uArt; 
       void main(){
         vec2 f=gl_FragCoord.xy, p=(f-uC)/uR; float r=length(p), aa=1.4/uR; vec2 n=p/max(r,1e-4);
         vec3 col=uBg*(1.06+.12*dot(p,L)/(1.+r));
+        if(uFest>.5&&r>1.05){ // Розмиті вогники на тлі
+          for(int i=0;i<22;i++){ float I=float(i); vec2 bp=(vec2(h21(vec2(I,1.7)),h21(vec2(I,8.3)))-.5)*vec2(5.4,3.6)+vec2(-.7,.1); float br=.035+.085*h21(vec2(I,4.1)), bd=length(p-bp); if(bd>br) continue;
+            col+=mix(vec3(1.,.56,.2),vec3(1.,.36,.14),step(.6,h21(vec2(I,2.2))))*(.10+.12*pow(sin(uTime*(.35+.4*h21(vec2(I,6.)))+I),2.))*smoothstep(br,br*.6,bd)*(.65+.5*smoothstep(br*.5,br*.95,bd)); }
+        }
         vec2 s=p-vec2(.2,-.26); col*=1.-.42*smoothstep(1.42,.72,length(s));
         // Ручка
         vec2 hd=vec2(cos(uHandle),sin(uHandle)), hp=vec2(dot(p,hd),dot(p,vec2(-hd.y,hd.x)));
         float hw=.105+.02*smoothstep(1.35,1.6,hp.x), ha=max(abs(hp.y)-hw,hp.x-1.5), hr=length(vec2(max(hp.x-1.42,0.),hp.y));
         float hdl=smoothstep(aa,-aa,hp.x>1.42?hr-hw:ha)*step(0.,hp.x);
         float across=clamp(hp.y/hw,-1.,1.); vec2 hn=vec2(-hd.y,hd.x)*across;
-        col=mix(col,vec3(.965,.95,.925)*(.84+.2*dot(hn,L))*(1.-.35*smoothstep(1.32,1.1,hp.x)),hdl);
+        col=mix(col,(uShell*(.84+.3*dot(hn,L))+uFest*.4*pow(max(0.,1.-abs(across-.45)*2.6),3.))*(1.-.35*smoothstep(1.32,1.1,hp.x)),hdl);
+        // Кольоровий бік чашки
+        float side=length(p-vec2(.035,-.055)); col=mix(col,uShell*(.62+.3*dot(n,L)),uFest*smoothstep(1.125+aa,1.125-aa,side));
         // Вінця
         float rim=smoothstep(1.115+aa,1.115-aa,r), k=clamp((r-1.055)/.06,-1.,1.), li=dot(n,L)*k;
         vec3 cer=vec3(.985,.972,.95)*(.87+.15*li)+.35*pow(max(li,0.),14.);
@@ -74,8 +80,8 @@ precision highp float; in vec2 uv; out vec4 o; uniform sampler2D uV,uP,uD,uArt; 
           col=mix(col,c,smoothstep(.965+aa,.965-aa,r));
         }
         // Пара
-        vec2 sp=p*vec2(1.5,.9)+vec2(0.,-uTime*.13); float st=fbm(sp+1.6*vec2(fbm(sp*1.3+uTime*.05),fbm(sp*1.1-4.)));
-        col=mix(col,vec3(1.),.16*smoothstep(.52,.85,st)*smoothstep(1.15,.2,r));
+        if(r<1.15){ vec2 sp=p*vec2(1.5,.9)+vec2(0.,-uTime*.13); float st=fbm(sp+1.6*vec2(fbm(sp*1.3+uTime*.05),fbm(sp*1.1-4.)));
+        col=mix(col,vec3(1.),.16*smoothstep(.52,.85,st)*smoothstep(1.15,.2,r)); }
         o=vec4(col+(h21(f)-.5)*.012,1.);
       }`
   };
@@ -124,24 +130,40 @@ precision highp float; in vec2 uv; out vec4 o; uniform sampler2D uV,uP,uD,uArt; 
     const N = 1024, cv = document.createElement('canvas'), g = cv.getContext('2d'), H = N / 2;
     cv.width = cv.height = N; g.fillStyle = '#000'; g.fillRect(0, 0, N, N); g.translate(H, H); g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineJoin = 'round';
     g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    const words = text.trim().split(/\s+/), font = s => `800 ${s}px "${opts.family}", system-ui, sans-serif`;
+    const words = text.trim().split(/\s+/), font = s => `${opts.weight || 800} ${s}px "${opts.family}", system-ui, sans-serif`;
     // Найбільший кегль, за якого всі рядки влазять у коло
     const fit = lines => {
       for (let s = 300; s > 30; s -= 4) {
         g.font = font(s); const lh = s * .98, top = -lines.length * lh / 2;
-        if (lines.every((l, i) => Math.hypot(g.measureText(l).width / 2, Math.max(Math.abs(top + i * lh + s * .12), Math.abs(top + (i + 1) * lh - s * .1))) < 425)) return { s, lh, top, lines };
+        if (lines.every((l, i) => Math.hypot(g.measureText(l).width / 2, Math.max(Math.abs(top + i * lh + s * .12), Math.abs(top + (i + 1) * lh - s * .1))) < (opts.wreath ? 322 : 425))) return { s, lh, top, lines };
       }
       return { s: 30, lh: 30, top: -15, lines };
     };
     let best = fit([words.join(' ')]);
     for (let i = 1; i < words.length; i++) { const f = fit([words.slice(0, i).join(' '), words.slice(i).join(' ')]); if (f.s > best.s) best = f; }
     if (words.length === 3) { const f = fit(words); if (f.s > best.s) best = f; }
-    g.font = font(best.s); g.lineWidth = best.s * .035;
+    g.font = font(best.s); g.lineWidth = best.s * (opts.wreath ? .01 : .035);
     best.lines.forEach((l, i) => { const y = best.top + i * best.lh + best.s * .83; g.fillText(l, 0, y); g.strokeText(l, 0, y); });
     const half = best.lines.length * best.lh / 2;
     // Хвилі пінки закручуються навколо назви: верхні та нижні симетричні відносно центру
     const edge = half + 24;
-    for (let i = 0, R = 440; R > edge + 34; R -= 50, i++) {
+    if (opts.wreath) {
+      // Різдвяний вінок: гілочки, ягоди та бант
+      const R = 398; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, R, 0, 7); g.stroke();
+      for (let i = 0; i < 46; i++) {
+        const an = i / 46 * Math.PI * 2, dir = an + Math.PI / 2;
+        for (const [sd, ln] of [[1, 60], [-1, 54]]) {
+          g.save(); g.translate(R * Math.cos(an), R * Math.sin(an)); g.rotate(dir + sd * -.72); g.beginPath(); g.moveTo(0, 0);
+          g.quadraticCurveTo(ln * .45, -13, ln, 0); g.quadraticCurveTo(ln * .45, 13, 0, 0); g.fill(); g.restore();
+        }
+      }
+      const dot = (x, y, q) => { g.fillStyle = '#000'; g.beginPath(); g.arc(x, y, q + 7, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, q, 0, 7); g.fill(); };
+      for (let i = 0; i < 9; i++) if (i !== 4) { const an = Math.PI * (-.5 + (i + .5) * 2 / 9) + Math.PI; dot(R * Math.cos(an), R * Math.sin(an), 13); }
+      const bow = grow => { for (const m of [1, -1]) {
+        g.beginPath(); g.moveTo(0, R - 14); g.bezierCurveTo(m * 40, R - 80, m * 118, R - 76, m * 108, R - 22); g.bezierCurveTo(m * 100, R + 26, m * 40, R + 16, 0, R - 14); g.fill(); if (grow) g.stroke();
+        g.beginPath(); g.moveTo(0, R - 10); g.lineTo(m * 78, R + 48); g.lineTo(m * 42, R + 58); g.closePath(); g.fill(); if (grow) g.stroke(); } };
+      g.fillStyle = g.strokeStyle = '#000'; g.lineWidth = 16; bow(true); g.fillStyle = g.strokeStyle = '#fff'; bow(false); dot(0, R - 12, 17);
+    } else for (let i = 0, R = 440; R > edge + 34; R -= 50, i++) {
       const a0 = Math.asin(Math.min(1, edge / R)), from = a0 + (i ? .03 : -.12), to = Math.PI - a0 - .16 - i * .1, th = 19 - i * .8;
       if (to - from < .35) break;
       for (const turn of [0, Math.PI]) {
@@ -162,11 +184,11 @@ precision highp float; in vec2 uv; out vec4 o; uniform sampler2D uV,uP,uD,uArt; 
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tone = Object.fromEntries(Object.entries(DRINKS[opts.drink]).map(([k, v]) => [k, rgb(v)]));
-  let goal = structuredClone(tone), twist = calm ? 0 : 10, pour = calm ? 1.2 : 0, time = 0, last = 0, stirred = 0, raf = 0, seen = true, place = { x: 0, y: 0, r: 1 }, splats = [], scale = 1;
+  let goal = structuredClone(tone), twist = calm ? 0 : 10, pour = calm ? 1.2 : 0, time = 0, last = 0, stirred = 0, raf = 0, seen = true, place = { x: 0, y: 0, r: 1 }, splats = [], scale = 1, quality = 1, slow = 0, count = 0;
 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.6e6 / (w * h)));
+    scale = Math.max(.7, Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.6e6 / (w * h))) * quality);
     canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale); place = opts.layout(w, h); kick();
   }
   function step(dt) {
@@ -181,12 +203,14 @@ precision highp float; in vec2 uv; out vec4 o; uniform sampler2D uV,uP,uD,uArt; 
   }
   function frame(now) {
     raf = 0;
+    // Якщо відеокарта не встигає, малюємо з меншою чіткістю
+    if (now - last < 200) { slow += now - last; if (++count === 40) { if (slow / 40 > 40 && scale > .7) { quality *= .8; resize(); } slow = count = 0; } }
     const dt = Math.min((now - last) / 1000 || .016, 1 / 30); last = now; time += dt;
     twist *= Math.exp(-dt * 1.25); pour = Math.min(1.2, pour + dt * .62);
     for (const k in tone) tone[k] = tone[k].map((v, i) => v + (goal[k][i] - v) * (1 - Math.exp(-dt * 2.6)));
     step(dt);
     pass('draw', { uV: V.a.tex, uD: D.a.tex, uArt: artTex }, {
-      uC: [place.x * scale, canvas.height - place.y * scale], uR: place.r * scale, uTwist: twist, uPour: pour, uTime: calm ? 0 : time, uHandle: place.handle ?? .7,
+      uC: [place.x * scale, canvas.height - place.y * scale], uR: place.r * scale, uTwist: twist, uPour: pour, uTime: calm ? 0 : time, uHandle: place.handle ?? .7, uFest: opts.shell ? 1 : 0, uShell: opts.shell ? rgb(opts.shell) : [.965, .95, .925],
       uBg: rgb(opts.bg), uDark: tone.dark, uMid: tone.mid, uHalo: tone.halo, uMilk: tone.milk }, null);
     if (seen && !document.hidden) kick();
   }
@@ -216,7 +240,7 @@ precision highp float; in vec2 uv; out vec4 o; uniform sampler2D uV,uP,uD,uArt; 
 
   drawArt(opts.text); resize();
   // Перемалювати назву, коли завантажиться шрифт
-  document.fonts.load(`800 100px "${opts.family}"`, opts.text).then(() => { drawArt(opts.text); kick(); }).catch(() => {});
+  Promise.resolve(opts.ready).then(() => document.fonts.load(`${opts.weight || 800} 100px "${opts.family}"`, opts.text)).then(() => { drawArt(opts.text); kick(); }).catch(() => {});
   return {
     setText(text) { opts.text = text; drawArt(text); if (!calm) { twist = 10; pour = 0; } kick(); },
     setDrink(name) { goal = Object.fromEntries(Object.entries(DRINKS[name]).map(([k, v]) => [k, rgb(v)])); if (!calm) twist += 7; kick(); }
