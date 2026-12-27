@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#0a1826">
 <meta property="og:title" content="Темінь: спершу оберіть ніч">
 <meta property="og:description" content="Що жирніша дата, то темніша ніч. Небо справжнє, хатини вигадані.">
-<meta property="og:image" content="https://mrfrasin.github.io/cafe-demo/temin/og.jpg">
+<meta property="og:image" content="https://mrfrasin.github.io/cafe-demo/temin/og.jpg?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1826'/%3E%3Cpath d='M20 7a10 10 0 1 0 5 14A9 9 0 0 1 20 7z' fill='%23f0b56a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:slnt,wght,FLAR,VOLM@-12..0,100..900,0..100,0..100&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#nights" data-t="skip">До календаря ночей</a>
@@ -31,10 +31,10 @@
 <main>
   <section id="top" class="hero">
     <h1 id="h1" aria-label="Спершу оберіть ніч"></h1>
-    <p class="lead" data-t="lead">Три хатини в Карпатах, де темно по-справжньому. Подивіться, яке буде небо, а тоді бронюйте.</p>
     <div class="acts">
+      <p class="lead" data-t="lead">Три хатини в Карпатах, де темно по-справжньому. Подивіться, яке буде небо, а тоді бронюйте.</p>
+      <button id="hold" class="hold" type="button"><i aria-hidden="true"></i><span data-t="hold">Тримайте, і ніч помчить</span></button>
       <a class="btn" href="#nights" data-t="cta">Обрати ніч</a>
-      <button id="hold" class="hold" type="button"><i aria-hidden="true"></i><span data-t="hold">Тримайте: витримка 3 години</span></button>
     </div>
   </section>
 
@@ -63,30 +63,20 @@
     </div>
   </section>
 
-  <section id="dawn" class="dawn"><div class="stick"><p id="dawnT"></p></div></section>
-
-  <div class="day">
-    <section id="cabins" class="cabins">
-      <header><h2 data-t="cabH">Три вікна в одну ніч</h2><p id="cabP"></p></header>
-      <article class="cab wide" data-c="south">
-        <canvas class="win"></canvas>
-        <div><h3 data-t="c1">Південь</h3><p data-t="c1p">Вікно на всю стіну. Для тих, хто приїхав компанією і не поспішає лягати: чотири місця і довга лава під склом.</p><p class="pr" data-t="c1r">6 200 ₴ за ніч</p><button type="button" class="pick" data-t="take">Обрати хатину</button></div>
+  <section id="cabins" class="cabins"><div class="stage">
+      <p class="same" id="cabP"></p>
+      <article class="cab" data-c="south">
+        <h2 data-t="c1">Південь</h2><p data-t="c1p">Вікно на всю стіну. Для тих, хто приїхав компанією і не поспішає лягати: чотири місця і довга лава під склом.</p><p class="pr" data-t="c1r">6 200 ₴ за ніч</p><button type="button" class="btn pick" data-t="take">Обрати хатину</button>
       </article>
       <article class="cab" data-c="zenith">
-        <canvas class="win"></canvas>
-        <div><h3 data-t="c2">Зеніт</h3><p data-t="c2p">Вікно в даху просто над ліжком. Удвох і лежачи.</p><p class="pr" data-t="c2r">5 400 ₴ за ніч</p><button type="button" class="pick" data-t="take">Обрати хатину</button></div>
+        <h2 data-t="c2">Зеніт</h2><p data-t="c2p">Вікно в даху просто над ліжком. Удвох і лежачи.</p><p class="pr" data-t="c2r">5 400 ₴ за ніч</p><button type="button" class="btn pick" data-t="take">Обрати хатину</button>
       </article>
-      <article class="cab round" data-c="polar">
-        <canvas class="win"></canvas>
-        <div><h3 data-t="c3">Полярна</h3><p data-t="c3p">Кругле вікно на північ. Усе небо обертається навколо однієї зорі посередині. Для одного.</p><p class="pr" data-t="c3r">3 900 ₴ за ніч</p><button type="button" class="pick" data-t="take">Обрати хатину</button></div>
+      <article class="cab" data-c="polar">
+        <h2 data-t="c3">Полярна</h2><p data-t="c3p">Кругле вікно на північ. Усе небо обертається навколо однієї зорі посередині. Для одного.</p><p class="pr" data-t="c3r">3 900 ₴ за ніч</p><button type="button" class="btn pick" data-t="take">Обрати хатину</button>
       </article>
-    </section>
-    <section class="rules">
-      <p data-t="r1">Надворі не світимо.</p>
-      <p data-t="r2">Червоний ліхтарик висить біля дверей.</p>
-      <p data-t="r3">Сніданок об одинадцятій, бо ви лягли під ранок.</p>
-    </section>
-  </div>
+  </div></section>
+
+  <section id="dawn" class="dawn"><div class="stick"><h2 id="dawnT"></h2><p data-t="r3">Сніданок об одинадцятій, бо ви лягли під ранок.</p></div></section>
 
   <section id="book" class="book" aria-labelledby="bookH">
     <h2 id="bookH" data-t="bookH">Ваша ніч</h2>
@@ -102,7 +92,7 @@
 <noscript><p class="nojs">Щоб побачити небо, увімкніть JavaScript.</p></noscript>
 <script src="astronomy.js"></script>
 <script src="skydata.js"></script>
-<script src="sky.js"></script>
-<script src="app.js"></script>
+<script src="sky.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
