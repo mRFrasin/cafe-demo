@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Темінь: хатини під темним небом</title>
+<meta name="description" content="Календар, у якому жирність цифри показує, скільки годин цієї ночі буде темно без Місяця. Концепт студії «Вкладка».">
+<meta name="theme-color" content="#0a1826">
+<meta property="og:title" content="Темінь: спершу оберіть ніч">
+<meta property="og:description" content="Що жирніша дата, то темніша ніч. Небо справжнє, хатини вигадані.">
+<meta property="og:image" content="https://mrfrasin.github.io/cafe-demo/temin/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1826'/%3E%3Cpath d='M20 7a10 10 0 1 0 5 14A9 9 0 0 1 20 7z' fill='%23f0b56a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:slnt,wght,FLAR,VOLM@-12..0,100..900,0..100,0..100&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#nights" data-t="skip">До календаря ночей</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="logo" href="#top">Темінь</a>
+  <nav>
+    <a href="#nights" data-t="navNights">Ночі</a>
+    <a href="#cabins" data-t="navCabins">Хатини</a>
+    <button id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="hero">
+    <h1 id="h1" aria-label="Спершу оберіть ніч"></h1>
+    <p class="lead" data-t="lead">Три хатини в Карпатах, де темно по-справжньому. Подивіться, яке буде небо, а тоді бронюйте.</p>
+    <div class="acts">
+      <a class="btn" href="#nights" data-t="cta">Обрати ніч</a>
+      <button id="hold" class="hold" type="button"><i aria-hidden="true"></i><span data-t="hold">Тримайте: витримка 3 години</span></button>
+    </div>
+  </section>
+
+  <section id="nights" class="nights" aria-labelledby="mName">
+    <div class="cal">
+      <div class="calhead">
+        <button id="prev" type="button" aria-label="Попередній місяць">←</button>
+        <h2 id="mName"></h2>
+        <button id="next" type="button" aria-label="Наступний місяць">→</button>
+      </div>
+      <div class="dow" id="dow" aria-hidden="true"></div>
+      <div class="grid" id="grid"></div>
+      <p class="legend"><span data-t="legend">Що жирніша дата, то довше темно без Місяця</span></p>
+      <button id="best" class="link" type="button" data-t="best">Показати найтемнішу ніч місяця</button>
+    </div>
+    <div class="read" aria-live="polite">
+      <p class="when" id="when"></p>
+      <p class="hours" id="hours"></p>
+      <p class="note" id="note"></p>
+    </div>
+    <div class="time">
+      <div class="track" id="track"><div class="moonbar" id="moonbar"></div></div>
+      <input id="range" type="range" min="0" max="1000" value="500" aria-label="Час ночі">
+      <div class="ticks"><span id="t0"></span><b id="tNow"></b><span id="t1"></span></div>
+      <p class="drag" data-t="drag">Посуньте повзунок, і небо повернеться. Саме небо теж можна тягнути.</p>
+    </div>
+  </section>
+
+  <section id="dawn" class="dawn"><div class="stick"><p id="dawnT"></p></div></section>
+
+  <div class="day">
+    <section id="cabins" class="cabins">
+      <header><h2 data-t="cabH">Три вікна в одну ніч</h2><p id="cabP"></p></header>
+      <article class="cab wide" data-c="south">
+        <canvas class="win"></canvas>
+        <div><h3 data-t="c1">Південь</h3><p data-t="c1p">Вікно на всю стіну. Для тих, хто приїхав компанією і не поспішає лягати: чотири місця і довга лава під склом.</p><p class="pr" data-t="c1r">6 200 ₴ за ніч</p><button type="button" class="pick" data-t="take">Обрати хатину</button></div>
+      </article>
+      <article class="cab" data-c="zenith">
+        <canvas class="win"></canvas>
+        <div><h3 data-t="c2">Зеніт</h3><p data-t="c2p">Вікно в даху просто над ліжком. Удвох і лежачи.</p><p class="pr" data-t="c2r">5 400 ₴ за ніч</p><button type="button" class="pick" data-t="take">Обрати хатину</button></div>
+      </article>
+      <article class="cab round" data-c="polar">
+        <canvas class="win"></canvas>
+        <div><h3 data-t="c3">Полярна</h3><p data-t="c3p">Кругле вікно на північ. Усе небо обертається навколо однієї зорі посередині. Для одного.</p><p class="pr" data-t="c3r">3 900 ₴ за ніч</p><button type="button" class="pick" data-t="take">Обрати хатину</button></div>
+      </article>
+    </section>
+    <section class="rules">
+      <p data-t="r1">Надворі не світимо.</p>
+      <p data-t="r2">Червоний ліхтарик висить біля дверей.</p>
+      <p data-t="r3">Сніданок об одинадцятій, бо ви лягли під ранок.</p>
+    </section>
+  </div>
+
+  <section id="book" class="book" aria-labelledby="bookH">
+    <h2 id="bookH" data-t="bookH">Ваша ніч</h2>
+    <p class="sent" id="sent"></p>
+    <div class="acts"><button id="go" class="btn" type="button" data-t="go">Забронювати</button><a class="link" href="#nights" data-t="other">Інша ніч</a></div>
+    <p id="done" class="done" role="status"></p>
+    <footer>
+      <p data-t="foot1">«Темінь» вигадана, і бронювання тут не працює. Небо справжнє: зорі, Місяць і планети пораховані для Чорногори на кожну ніч.</p>
+      <p><span data-t="foot2">Сайт-концепт студії</span> <a href="https://www.instagram.com/vkladka.studio/" rel="noopener">«Вкладка»</a>. <span data-t="foot3">Розрахунки: Astronomy Engine (MIT). Каталог зір: d3-celestial (BSD).</span></p>
+    </footer>
+  </section>
+</main>
+<noscript><p class="nojs">Щоб побачити небо, увімкніть JavaScript.</p></noscript>
+<script src="astronomy.js"></script>
+<script src="skydata.js"></script>
+<script src="sky.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
