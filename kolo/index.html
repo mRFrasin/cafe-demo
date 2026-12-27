@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коло. Кав’ярня на Оболоні</title>
+<meta name="description" content="Приклад сайту для кав’ярні «Коло» на Оболоні: зимові напої, меню та замовлення до приходу.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b0d07">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23120d0b'/><circle cx='16' cy='16' r='8' fill='%23e5a51b'/><circle cx='16' cy='16' r='5' fill='%23b7281a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Shantell+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wood:#1b0d07;--blue:#1c3c9c;--peach:#f4b48a;--brick:#5b170e;--mustard:#e8a81e;--ink:#1d120c;--milk:#fff6ea;
+  --hand:"Shantell Sans","Segoe Print",cursive;--text:"Onest",system-ui,sans-serif;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--wood);color:var(--milk);font:400 17px/1.5 var(--text);padding-bottom:env(safe-area-inset-bottom)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+h1,h2,h3,.hand{font-family:var(--hand);font-weight:500;letter-spacing:0;text-wrap:balance}
+
+/* перший екран */
+.hero{position:relative;height:100svh;min-height:620px;max-height:1100px;overflow:hidden;user-select:none;-webkit-user-select:none}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#disc{position:absolute;border-radius:50%;cursor:grab;touch-action:pan-y;transform:translate(-50%,-50%)}
+#disc:active{cursor:grabbing}
+.top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px var(--pad);z-index:2;pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{font:600 30px/1 var(--hand);text-decoration:none}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;padding:8px 0;text-shadow:0 1px 8px #1b0d07}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.say{position:absolute;left:var(--pad);bottom:clamp(40px,11vh,110px);width:min(34vw,520px);z-index:2;pointer-events:none}
+.say>*{pointer-events:auto}
+.say h1{font-size:clamp(44px,5.4vw,88px);line-height:.98;text-shadow:0 2px 22px #1b0d07cc;min-height:1.96em;display:flex;align-items:flex-end}
+.say .hint{margin-top:18px;max-width:30ch;text-shadow:0 1px 10px #1b0d07}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:26px;font-weight:600;background:var(--mustard);color:var(--ink);text-decoration:none;white-space:nowrap}
+.btn:hover{background:#f6bb38}
+.round{width:52px;height:52px;border-radius:50%;background:#1b0d07b8;display:grid;place-items:center}
+.round:hover{background:#3a1d10}
+.round svg,.play svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.play{display:inline-flex;gap:10px;align-items:center;min-height:52px;padding:0 20px 0 16px;border-radius:26px;background:#1b0d07b8}
+.play:hover{background:#3a1d10}
+.swap{animation:swap .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:0;transform:rotate(-2.5deg) translateY(16px)}}
+
+/* меню */
+.menu{background:var(--blue);padding:clamp(64px,10vw,130px) var(--pad)}
+.menu h2,.place h2,.order h2{font-size:clamp(38px,5vw,68px);line-height:1.02}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,110px);margin-top:clamp(32px,5vw,60px)}
+.sides h3{font-size:26px;margin-bottom:12px}
+.item{display:grid;grid-template-columns:1fr auto 44px;align-items:center;gap:16px;width:100%;text-align:left;padding:9px 0;font-size:19px}
+.item i{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 20px/1 var(--text);background:#ffffff24;transition:background .2s,color .2s,transform .35s}
+.item:hover b{background:#fff;color:var(--blue);transform:rotate(90deg)}
+.item.on b,.item.on:hover b{background:var(--mustard);color:var(--ink);transform:none;font-size:17px}
+
+/* місце */
+.place{background:var(--peach);color:var(--brick);padding:clamp(64px,10vw,130px) var(--pad);overflow:hidden}
+.place .in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,6vw,90px);align-items:end}
+.place p{max-width:46ch;font-size:19px}
+.place p+p{margin-top:14px}
+.ride{display:block;width:100%;height:auto;margin-top:clamp(36px,6vw,70px);fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.wheel{transform-box:fill-box;transform-origin:center}
+
+/* замовлення */
+.order{background:var(--mustard);color:var(--ink);padding:clamp(64px,10vw,130px) var(--pad)}
+.order .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,110px);margin-top:36px;align-items:start}
+.line{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:8px 0;font-size:19px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:44px;height:44px;border-radius:50%;font-size:22px;background:#1d120c1a}
+.qty button:hover{background:#1d120c33}
+.qty span{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.sum{display:flex;justify-content:space-between;font:500 30px/1.2 var(--hand);margin-top:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+.field{margin-bottom:18px}
+select,input{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:14px;background:#fff3;padding:0 16px;font-size:17px;color:var(--ink)}
+select option{color:#111}
+textarea{width:100%;margin-top:10px;border:2px solid var(--ink);border-radius:14px;background:#fff3;padding:12px 16px;resize:vertical}
+.order .btn{background:var(--ink);color:var(--milk);width:100%;white-space:normal;text-align:center;padding:12px 24px}
+.order .btn:hover{background:#3d2415}
+.order .btn[disabled]{opacity:.45;cursor:not-allowed}
+.note{margin-top:12px;font-size:15px}
+.done{margin-top:14px;font-weight:600;min-height:1.5em}
+
+footer{padding:clamp(48px,7vw,90px) var(--pad) 120px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer .hand{font-size:clamp(30px,3.6vw,48px);line-height:1.1}
+footer small{font-size:15px;line-height:1.5}
+.bar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:9;background:var(--milk);color:var(--ink);box-shadow:0 8px 30px #0007;transition:transform .4s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.bar:hover{background:#fff}
+.bar.up{transform:translate(-50%,0);visibility:visible}
+
+.nogl .hero{background:radial-gradient(circle at 68% 50%,#b7281a 0 11vh,#e8a81e 11.2vh 18vh,#0d0b0b 18.2vh 35vh,#14493f 35.4vh 40vh,#0000 40.2vh),#2a150b}
+
+@media (max-width:820px){
+  .top{padding:16px 20px}.top nav{gap:18px;font-size:16px}
+  .hero{height:max(100svh,680px)}
+  .say{left:20px;right:20px;bottom:92px;width:auto}
+  .say h1{font-size:clamp(40px,12.5vw,60px);min-height:0}
+  .say .hint{margin-top:10px;max-width:none;font-size:16px}
+  .row{margin-top:16px;gap:7px}.round{width:44px;height:44px}
+  .say .btn{padding:0 14px;font-size:16px}
+  .play{width:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%}
+  .play span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sides,.place .in,.order .in,footer{grid-template-columns:1fr}
+  .nogl .hero{background-position:0 -20vh}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="disc" role="slider" tabindex="0" aria-label="Платівка з напоями" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="матча-грог"></div>
+  <div class="top">
+    <a class="logo" href="#top">коло</a>
+    <nav aria-label="Розділи"><a href="#menu">Меню</a><a href="#place">Простір</a><a href="#order">Замовити</a></nav>
+  </div>
+  <div class="say">
+    <h1 id="name" aria-live="polite"><span>матча-грог</span></h1>
+    <p class="hint">Зимові напої. Крутніть платівку, щоб побачити наступний.</p>
+    <div class="row">
+      <button class="btn" id="add"></button>
+      <button class="round" id="prev" aria-label="Попередній напій"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="round" id="next" aria-label="Наступний напій"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="play" id="play" aria-pressed="false"><svg viewBox="0 0 24 24"><path id="playIcon" d="M7 4.5v15l12-7.5z"/></svg><span>Увімкнути музику</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="menu" id="menu">
+    <h2>Що ще наливаємо</h2>
+    <div class="sides">
+      <div><h3>Сторона А: кава</h3><div id="sideA"></div></div>
+      <div><h3>Сторона Б: не кава</h3><div id="sideB"></div></div>
+    </div>
+  </section>
+
+  <section class="place" id="place">
+    <div class="in">
+      <h2>Пет, вело, піпл френдлі</h2>
+      <div>
+        <p>Два поверхи на Оболоні, арочні вікна на всю стіну і програвач у залі. Собаці теж знайдеться місце.</p>
+        <p>Каву для нас обсмажують у Кривому Розі. А ще тут проводять книжкові клуби.</p>
+      </div>
+    </div>
+    <svg class="ride" viewBox="0 0 1200 270" role="img" aria-label="Малюнок: велосипед їде набережною, за ним біжить пес">
+      <path d="M0 250 H1200"/>
+      <g id="bike">
+        <g class="wheel"><circle cx="560" cy="180" r="68"/><path d="M560 112v136M492 180h136M512 132l96 96M608 132l-96 96" stroke-width="1.6"/></g>
+        <g class="wheel"><circle cx="790" cy="180" r="68"/><path d="M790 112v136M722 180h136M742 132l96 96M838 132l-96 96" stroke-width="1.6"/></g>
+        <path d="M560 180 L618 92 L742 92 L664 180 Z M618 92 L664 180 M608 70 L618 92 M584 68 q24 -9 48 0 M790 180 L734 62 q4 -14 30 -12"/>
+        <circle cx="664" cy="180" r="15"/><path d="M664 180l12 28M668 208h18"/>
+        <path d="M756 78h62l-8 42h-46z M768 78v-12h38v12 M774 58q-7-9 0-17t0-16 M792 58q-7-9 0-17t0-16" />
+      </g>
+      <g id="dog">
+        <path d="M196 158 C172 150 160 128 170 108"/>
+        <path d="M196 158 C236 142 292 148 326 140 C338 124 346 106 366 98 C384 90 404 96 414 108 L442 116 C448 126 440 136 426 137 L402 140 C392 160 384 178 366 188 C330 200 270 192 226 196 C206 196 192 180 196 158"/>
+        <path d="M368 98 C352 96 340 112 344 134 C352 140 364 134 370 120"/>
+        <circle cx="398" cy="112" r="2.4" fill="currentColor"/><path d="M441 117l-9 1" stroke-width="6"/>
+        <path d="M346 136 C352 146 372 150 388 142"/>
+        <path d="M214 194 C204 214 186 222 170 238 M238 197 C240 216 226 230 232 248 M340 193 C346 214 364 220 384 230 M360 189 C376 202 396 200 414 204"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="order" id="order">
+    <h2>Замовити до приходу</h2>
+    <div class="in">
+      <div id="cart" aria-live="polite"></div>
+      <form id="form">
+        <div class="field"><label for="time">Коли забрати</label><select id="time"></select></div>
+        <div class="field"><label for="who">Як вас звати</label><input id="who" autocomplete="given-name" maxlength="40"></div>
+        <button class="btn" id="send">Скопіювати й відкрити Direct</button>
+        <p class="note">Замовлення скопіюється. Вставте його в чат із «Коло» і надішліть. Оплата на місці.</p>
+        <p class="done" id="done" role="status"></p>
+        <textarea id="copy" readonly hidden rows="7" aria-label="Текст замовлення"></textarea>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="hand">просп. Володимира Івасюка, 24</p>
+  <p><span id="open"></span><br>Щодня 9:01–20:00<br><a href="https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%BE%D0%BB%D0%BE%20%D0%BA%D0%B0%D0%B2%27%D1%8F%D1%80%D0%BD%D1%8F%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%D0%B0%20%D0%86%D0%B2%D0%B0%D1%81%D1%8E%D0%BA%D0%B0%2024%20%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener">Прокласти маршрут</a><br><a href="https://www.instagram.com/kolokavakyiv/" target="_blank" rel="noopener">Instagram</a></p>
+  <small>Це приклад сайту від студії «Вкладка», не офіційна сторінка кав’ярні. Ціни та «Сторони А і Б» вигадані, зимові напої взяті з дописів «Коло».</small>
+</footer>
+
+<a class="btn bar" id="bar" href="#order"></a>
+
+<script src="scene.js?v=2"></script>
+<script>
+const $ = id => document.getElementById(id);
+// ціни для прикладу
+const WINTER = [['w0','матча-грог',125],['w1','какао-оранж',110],['w2','лате арахіс-карамель',120],['w3','гарбузове лате',115]];
+const A = [['a0','Еспресо',55],['a1','Фільтр',75],['a2','Капучино',80],['a3','Флет вайт',95],['a4','Лате',90]];
+const B = [['b0','Матча лате',110],['b1','Какао',90],['b2','Чай',70],['b3','Круасан',85],['b4','Чизкейк',130]];
+const ALL = Object.fromEntries([...WINTER, ...A, ...B].map(x => [x[0], x]));
+const cart = {};
+const uah = n => n.toLocaleString('uk-UA') + ' грн';
+
+/* сцена */
+const mobile = () => innerWidth <= 820;
+const layout = (w, h) => mobile()
+  ? { r: Math.min(w * .345, h * .235), x: w * .455, y: h * .35 }
+  : { r: Math.min(h * .365, w * .207), x: w * .635, y: h * .515 };
+let scene = null;
+try { scene = KoloScene($('scene'), (w, h) => { const b = layout(w, h); const d = $('disc').style; d.left = b.x + 'px'; d.top = b.y + 'px'; d.width = d.height = b.r * 2 + 'px'; return b; }); }
+catch (e) { console.error(e); }
+if (!scene) { document.body.classList.add('nogl'); $('scene').hidden = true; }
+
+let cur = 0;
+function drinkButton() { const x = WINTER[cur]; $('add').textContent = cart[x[0]] ? 'Ще один' : `Додати за ${uah(x[2])}`; }
+function show(i) {
+  cur = (i + 4) % 4; const x = WINTER[cur];
+  const s = document.createElement('span'); s.className = 'swap'; s.textContent = x[1]; $('name').replaceChildren(s);
+  $('disc').setAttribute('aria-valuenow', cur + 1); $('disc').setAttribute('aria-valuetext', x[1]);
+  scene && scene.show(cur); music.chord = 0; drinkButton();
+}
+$('next').onclick = () => { scene && (scene.state.vel = -5); show(cur + 1); };
+$('prev').onclick = () => { scene && (scene.state.vel = 5); show(cur - 1); };
+$('add').onclick = () => add(WINTER[cur][0], 1);
+$('disc').onkeydown = e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); $('next').click(); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); $('prev').click(); }
+};
+/* крутимо платівку рукою: кожні чверть оберту міняють напій */
+let g = null;
+const angle = e => { const r = $('disc').getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); };
+$('disc').onpointerdown = e => { g = { a: angle(e), sum: 0, t: performance.now(), v: 0 }; $('disc').setPointerCapture(e.pointerId); if (scene) scene.state.held = true; };
+$('disc').onpointermove = e => {
+  if (!g) return; const a = angle(e); let d = a - g.a; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+  const t = performance.now(); g.v = g.v * .6 - d / Math.max(8, t - g.t) * 1000 * .4; g.a = a; g.t = t; g.sum += d;
+  if (scene) scene.state.ang -= d;
+  if (Math.abs(g.sum) > 1.1) { show(cur + Math.sign(g.sum)); g.sum = 0; }
+};
+const drop = () => { if (!g) return; if (scene) { scene.state.held = false; scene.state.vel = Math.max(-9, Math.min(9, g.v)); } g = null; };
+$('disc').onpointerup = $('disc').onpointercancel = drop;
+
+/* музика: чотири власні послідовності акордів, по одній на напій */
+const music = { on: false, chord: 0, ctx: null, timer: 0 };
+const SONGS = [
+  [[50,57,60,64],[55,59,62,65],[48,55,59,64],[45,55,60,64]],
+  [[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],
+  [[46,53,57,62],[45,52,55,60],[43,50,53,58],[48,52,58,62]],
+  [[52,59,62,67],[45,55,61,64],[50,57,61,66],[47,57,62,66]]
+];
+function startAudio() {
+  const c = music.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const out = music.out = c.createGain(); out.gain.value = 0; out.connect(c.destination);
+  const lp = music.lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1500; lp.connect(out);
+  const len = c.sampleRate * 4, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() - .5) * .012;
+  for (let k = 0; k < 46; k++) { const p = Math.random() * (len - 200) | 0, v = Math.random() * .25; for (let i = 0; i < 90; i++) d[p + i] += (Math.random() - .5) * v * Math.exp(-i / 14); }
+  const n = c.createBufferSource(); n.buffer = buf; n.loop = true; n.connect(out); n.start();
+}
+function note(m, t, len, vol) {
+  const c = music.ctx, f = 440 * Math.pow(2, (m - 69) / 12), g = c.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0008, t + len); g.connect(music.lp);
+  [['sine', 1, 1], ['triangle', 1.003, .35], ['sine', 2, .18]].forEach(([w, k, v]) => { const o = c.createOscillator(), q = c.createGain(); o.type = w; o.frequency.value = f * k; q.gain.value = v; o.connect(q); q.connect(g); o.start(t); o.stop(t + len + .05); });
+}
+function bar() {
+  if (!music.on) return; const ch = SONGS[cur][music.chord++ % 4], t = music.ctx.currentTime + .05;
+  note(ch[0] - 12, t, 2.6, .20); ch.forEach((m, i) => note(m, t + .03 * i, 2.5, .085)); ch.slice(1).forEach((m, i) => note(m + 12, t + 1.25 + i * .31, 1.4, .045));
+}
+$('play').onclick = async () => {
+  music.on = !music.on; if (!music.ctx) startAudio(); await music.ctx.resume();
+  music.out.gain.setTargetAtTime(music.on ? .8 : 0, music.ctx.currentTime, .25); clearInterval(music.timer);
+  if (music.on) { music.chord = 0; setTimeout(bar, 700); music.timer = setInterval(bar, 2500); }
+  scene && scene.play(music.on); $('play').setAttribute('aria-pressed', music.on);
+  $('play').lastElementChild.textContent = music.on ? 'Вимкнути музику' : 'Увімкнути музику';
+  $('playIcon').setAttribute('d', music.on ? 'M8 5v14M16 5v14' : 'M7 4.5v15l12-7.5z');
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden && music.on) $('play').click(); });
+
+/* меню й замовлення */
+function add(id, n) { cart[id] = Math.max(0, Math.min(20, (cart[id] || 0) + n)); if (!cart[id]) delete cart[id]; $('done').textContent = ''; render(); }
+[[A, 'sideA'], [B, 'sideB']].forEach(([list, el]) => list.forEach(([id, n, p]) => {
+  const b = document.createElement('button'); b.className = 'item'; b.dataset.id = id; b.innerHTML = `<span>${n}</span><i>${uah(p)}</i><b aria-hidden="true">+</b>`; b.onclick = () => add(id, 1); $(el).append(b);
+}));
+const total = () => Object.entries(cart).reduce((s, [id, n]) => s + ALL[id][2] * n, 0);
+function render() {
+  document.querySelectorAll('.item').forEach(b => { const n = cart[b.dataset.id]; b.classList.toggle('on', !!n); b.lastElementChild.textContent = n || '+'; b.setAttribute('aria-label', `Додати: ${ALL[b.dataset.id][1]}, ${uah(ALL[b.dataset.id][2])}` + (n ? `. У замовленні: ${n}` : '')); });
+  const ids = Object.keys(cart), box = $('cart'); box.replaceChildren();
+  if (!ids.length) { box.innerHTML = '<p style="font-size:19px;max-width:34ch">Поки порожньо. Додайте напій з платівки або щось із меню.</p>'; }
+  ids.forEach(id => {
+    const d = document.createElement('div'); d.className = 'line';
+    d.innerHTML = `<span>${ALL[id][1]}</span><div class="qty"><button type="button" aria-label="Менше">−</button><span>${cart[id]}</span><button type="button" aria-label="Більше">+</button></div><span>${uah(ALL[id][2] * cart[id])}</span>`;
+    const [m, p] = d.querySelectorAll('button'); m.onclick = () => add(id, -1); p.onclick = () => add(id, 1); box.append(d);
+  });
+  if (ids.length) { const s = document.createElement('div'); s.className = 'sum'; s.innerHTML = `<span>Разом</span><span>${uah(total())}</span>`; box.append(s); }
+  $('send').disabled = !ids.length; $('bar').textContent = `Замовлення, ${uah(total())}`; bars(); drinkButton();
+}
+let atOrder = false;
+function bars() { $('bar').classList.toggle('up', !!Object.keys(cart).length && !atOrder); }
+new IntersectionObserver(e => { atOrder = e[0].isIntersecting; bars(); }, { threshold: .15 }).observe($('order'));
+
+/* час у Києві: відчиняємось о 9:01 */
+const kyiv = () => { const [h, m] = new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit' }).split(':').map(Number); return h * 60 + m; };
+const OPEN = 541, CLOSE = 1200, hm = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+(function times() {
+  const now = kyiv(), slots = [OPEN]; for (let t = 555; t <= CLOSE - 15; t += 15) slots.push(t);
+  const today = slots.filter(t => t >= now + 10), put = (name, list) => { if (!list.length) return; const g = document.createElement('optgroup'); g.label = name; list.forEach(t => g.append(new Option(`${name}, ${hm(t)}`, `${name.toLowerCase()} о ${hm(t)}`))); $('time').append(g); };
+  put('Сьогодні', today); put('Завтра', slots);
+  $('open').textContent = now >= OPEN && now < CLOSE ? 'Зараз відчинено' : now < OPEN ? 'Відчиняємось о 9:01' : 'Зачинено до 9:01';
+})();
+$('form').onsubmit = async e => {
+  e.preventDefault(); if (!Object.keys(cart).length) return;
+  const who = $('who').value.trim();
+  const text = `Добрий день! Хочу замовити:\n${Object.keys(cart).map(id => `${ALL[id][1]} × ${cart[id]}`).join('\n')}\nРазом: ${uah(total())}\nЗаберу ${$('time').value}.${who ? `\nМене звати ${who}.` : ''}`;
+  window.lastOrder = text; let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch { const c = $('copy'); c.value = text; c.hidden = false; c.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } c.hidden = ok; }
+  $('done').textContent = ok ? 'Скопійовано. Вставте текст у чат.' : 'Не вдалося скопіювати автоматично. Скопіюйте текст нижче.';
+  if (ok) window.open('https://ig.me/m/kolokavakyiv', '_blank', 'noopener');
+};
+
+/* велосипед їде разом із прокруткою */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ride() {
+  const r = document.querySelector('.ride').getBoundingClientRect(), k = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+  const x = calm ? 0 : (k - .5) * 520; $('bike').style.transform = `translateX(${x}px)`; $('dog').style.transform = `translate(${x * .92}px,${calm ? 0 : -Math.abs(Math.sin(k * 26)) * 9}px)`;
+  document.querySelectorAll('.wheel').forEach(w => w.style.transform = `rotate(${x / 68 * 57.3}deg)`);
+}
+addEventListener('scroll', ride, { passive: true }); addEventListener('resize', ride);
+render(); ride();
+</script>
+</body>
+</html>
