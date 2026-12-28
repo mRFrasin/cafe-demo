@@ -1,0 +1,49 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Майстерня кераміки, концепт сайту</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font:400 19px/1.4 "Golos Text",sans-serif;background:var(--bg);color:var(--ink);transition:background .5s}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}
+.p{position:absolute;pointer-events:none}.p button{pointer-events:auto}
+.brand{left:56px;top:36px;font-weight:600}h1{left:56px;top:min(120px,15vh);font:700 min(88px,6.4vw)/1.02 Unbounded;letter-spacing:-.03em;width:min(480px,36vw)}
+.tip{left:56px;top:calc(min(120px,15vh) + min(290px,21vw));width:min(340px,26vw)}
+.gl{left:56px;bottom:56px;display:flex;gap:14px}.gl button{width:60px;height:60px;border-radius:50%;border:4px solid var(--bg);outline:3px solid transparent;cursor:pointer}.gl button.on{outline-color:var(--ink)}
+.facts{right:56px;top:150px;width:210px}.facts div{padding:16px 0;border-top:2px solid var(--ink)}.facts b{display:block;font:500 34px/1.1 Unbounded;font-variant-numeric:tabular-nums}
+.go{right:56px;bottom:56px}.go button{font:600 20px "Golos Text";padding:20px 34px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+@media(max-width:700px){.brand{left:20px;top:22px}h1{left:20px;right:20px;top:66px;width:auto;font-size:39px}.tip{left:20px;right:20px;top:158px;font-size:15px;width:auto}
+.facts{left:20px;right:20px;top:auto;bottom:158px;width:auto;display:flex;gap:14px}.facts div{flex:1;padding:8px 0 0;font-size:14px}.facts b{font-size:19px}.gl{left:20px;bottom:94px;gap:10px}.gl button{width:46px;height:46px}.go{left:20px;right:20px;bottom:22px}.go button{width:100%;padding:16px}}
+@media(min-width:701px) and (max-height:660px){h1{top:74px;font-size:min(66px,5.4vw)}.tip{top:290px;font-size:17px}.brand{top:26px}.gl,.go{bottom:34px}.gl button{width:50px;height:50px}.facts{top:76px}.facts div{padding:11px 0}.facts b{font-size:29px}}
+</style></head><body><canvas id="c"></canvas><div class="p brand">Майстерня кераміки</div><h1 class="p">Зліпіть свою вазу</h1><p class="p tip">Потягніть за край вази. Таку саму зробимо разом на занятті.</p>
+<div class="p facts"><div><b id="h"></b>висота</div><div><b id="v"></b>об’єм</div><div><b id="k"></b>заняття</div></div><div class="p gl" id="gl"></div><div class="p go"><button>Обрати дату</button></div>
+<script type="module">
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const q=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+const G=[{n:'Кобальт',c:'#1f3fae',bg:'#f2b632',ink:'#1b1a2e'},{n:'Селадон',c:'#8fc2a6',bg:'#74261c',ink:'#ffe9d2'},{n:'Молочна',c:'#f1e6d2',bg:'#1d4a40',ink:'#f8ecd4'}];
+const S=[[.62,.98,1.12,.86,.4,.36,.56],[.5,.62,.8,1.05,1.12,.78,.72],[.8,1.2,1.05,.6,.34,.32,.42]]; // радіуси профілю знизу догори
+let g=+q.get('g')||0,R=S[+q.get('s')||0].slice(),H=3.3;
+const R3=new T.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true,preserveDrawingBuffer:true});R3.shadowMap.enabled=true;R3.shadowMap.type=T.PCFSoftShadowMap;R3.toneMapping=T.ACESFilmicToneMapping;R3.toneMappingExposure=1.15;
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,50);
+// Студійне світло: два софтбокси, що відбиваються в глазурі
+const env=new T.Scene();env.background=new T.Color('#565049');for(const[x,y,z,w,h,i]of[[-5,3,3,2.4,7,9],[5,2,1,1.2,6,5],[0,7,0,6,3,4]]){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i,i*.95),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)}
+sc.environment=new T.PMREMGenerator(R3).fromScene(env,.02).texture;
+const sun=new T.DirectionalLight('#fff',2.2);sun.position.set(-4,6,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=9;Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});sc.add(sun);
+const floor=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.3}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
+const mat=new T.MeshPhysicalMaterial({roughness:.3,clearcoat:.9,clearcoatRoughness:.12,side:2}),clay=new T.MeshStandardMaterial({color:'#b9764f',roughness:.95,side:2});
+const pot=new T.Group();sc.add(pot);
+const rad=t=>{const x=t*(R.length-1),i=Math.min(R.length-2,Math.floor(x)),f=x-i,a=R[Math.max(0,i-1)],b=R[i],c=R[i+1],d=R[Math.min(R.length-1,i+2)];return Math.max(.2,.5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f*f*f))};
+function build(){pot.children.slice().forEach(m=>{m.geometry.dispose();pot.remove(m)});const out=[],foot=[];
+ for(let i=0;i<=160;i++){const t=i/160,ring=.0026*Math.sin(t*H*38);(t<.075?foot:out).push(new T.Vector2(rad(t)+ring,t*H));if(t<.075&&(i+1)/160>=.075)foot.push(new T.Vector2(rad(.0751),.0751*H))}
+ const lip=rad(1);for(let a=0;a<=8;a++)out.push(new T.Vector2(lip-.045+.045*Math.cos(a/8*Math.PI),H+.045*Math.sin(a/8*Math.PI)));for(let i=160;i>20;i-=4)out.push(new T.Vector2(Math.max(.1,rad(i/160)-.09),i/160*H));
+ foot.unshift(new T.Vector2(.001,0));
+ for(const[p,m]of[[out,mat],[foot,clay]]){const o=new T.Mesh(new T.LatheGeometry(p,128),m);o.castShadow=o.receiveShadow=true;pot.add(o)}
+ let v=0;for(let i=0;i<100;i++)v+=Math.PI*Math.max(0,rad(i/100)-.09)**2*H/100; // одиниця сцени = 8 см
+ $('h').textContent=Math.round(H*8)+' см';$('v').textContent=(v*.512).toFixed(1).replace('.',',')+' л';$('k').textContent=(v>6?1100:950)+' грн'}
+function paint(){const x=G[g];mat.color.set(x.c);document.body.style.cssText=`--bg:${x.bg};--ink:${x.ink}`;$('gl').replaceChildren(...G.map((o,i)=>{const b=document.createElement('button');b.style.background=o.c;b.title=o.n;b.setAttribute('aria-label',o.n);b.className=i===g?'on':'';b.onclick=()=>{g=i;paint()};return b}))}
+function size(){const w=innerWidth,h=innerHeight,m=w<700;R3.setPixelRatio(Math.min(devicePixelRatio,2));R3.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,3,m?(h<700?20:15.4):9.2);cam.lookAt(0,1.62,0);cam.setViewOffset(w,h,m?0:-w*.09,m?(h<700?h*.01:-h*.015):-h*.05,w,h);cam.updateProjectionMatrix()}
+let drag=null,mine=false;const pick=e=>{const v=new T.Vector3(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2,.5).unproject(cam).sub(cam.position).normalize(),k=-cam.position.z/v.z;return cam.position.clone().addScaledVector(v,k)};
+$('c').onpointerdown=e=>{mine=true;const p=pick(e),t=p.y/H;if(t>-.05&&t<1.05&&Math.abs(p.x)<1.9){drag=Math.round(Math.min(1,Math.max(0,t))*(R.length-1));$('c').setPointerCapture(e.pointerId)}};
+$('c').onpointermove=e=>{if(drag===null)return;const d=Math.min(1.35,Math.max(.25,Math.abs(pick(e).x)))-R[drag];R=R.map((r,i)=>Math.min(1.35,Math.max(.25,r+d*Math.exp(-((i-drag)**2)/.9))));build()};
+$('c').onpointerup=$('c').onpointercancel=()=>drag=null;addEventListener('resize',size);paint();build();size();
+const send=(text)=>{if(parent!==window)parent.postMessage({zayavka:text},location.origin)};
+document.querySelector('.go button').onclick=e=>{send(`Заняття: ваза ${$('h').textContent}, ${G[g].n.toLowerCase()}. ${$('k').textContent}`);e.target.textContent='Заявку надіслано';setTimeout(()=>e.target.textContent='Обрати дату',3000)};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=0;R3.setAnimationLoop(t=>{if(!calm&&!mine&&t-last>32){last=t;const p=t/4200,i=Math.floor(p)%3,f=p%1,k=f<.55?0:(1-Math.cos((f-.55)/.45*Math.PI))/2;if(k>0){R=S[i].map((r,j)=>r+(S[(i+1)%3][j]-r)*k);build()}}if(!calm)pot.rotation.y=t/2500;R3.render(sc,cam)});
+</script></body></html>

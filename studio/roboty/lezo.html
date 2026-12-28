@@ -1,0 +1,27 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Лезо, концепт сайту барбершопу</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Golos+Text:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font:400 18px/1.4 "Golos Text",sans-serif;background:#0f0906;color:#f7ead8}
+.bg{position:absolute;left:0;top:0;width:62%;height:100%;object-fit:cover;object-position:60% 50%}
+.sh{position:absolute;left:0;top:0;width:62%;height:100%;background:linear-gradient(#0f090699,#0f090600 30%,#0f090600 55%,#0f0906dd)}
+.brand{position:absolute;left:48px;top:34px;font-weight:600}h1{position:absolute;left:42px;bottom:20px;font:700 min(290px,20vw,42vh)/.95 Oswald;text-transform:uppercase;letter-spacing:-.02em}
+.bk{position:absolute;right:0;top:0;width:38%;height:100%;padding:min(34px,3.6vh) min(44px,3vw);background:#c92a1c;display:flex;flex-direction:column;justify-content:space-between}
+h2{font:700 min(46px,5.6vh)/1 Oswald;text-transform:uppercase}.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cut{border:0;background:none;color:inherit;font:600 17px "Golos Text";text-align:left;padding:0;cursor:pointer}.cut img{width:100%;aspect-ratio:3/4;max-height:26vh;object-fit:cover;display:block;margin-bottom:9px;filter:grayscale(1) contrast(1.05);opacity:.75;transition:.25s}.cut.on img{filter:none;opacity:1;outline:5px solid #f7ead8}
+.cut span{display:block;font-weight:400}.row{display:flex;gap:9px;flex-wrap:wrap}.row button{border:2px solid #f7ead8;background:none;color:inherit;font:500 21px Oswald;padding:9px 14px;cursor:pointer}.row button.on{background:#f7ead8;color:#8e1a10}.row button:disabled{opacity:.4;text-decoration:line-through}
+.go{background:#0f0906;color:#f7ead8;border:0;padding:20px 24px;font:500 24px/1.2 Oswald;display:flex;justify-content:space-between;cursor:pointer;width:100%}
+@media(max-width:700px){.bg,.sh{width:100%;height:36%}.brand{left:20px;top:20px}h1{font-size:122px;left:17px;bottom:auto;top:calc(36% - 122px)}.bk{width:100%;height:64%;top:36%;padding:20px}h2{font-size:29px}.cut{font-size:14px}.cut img{aspect-ratio:1;margin-bottom:6px}.row button{font-size:17px;padding:7px 11px}.go{padding:15px 18px;font-size:19px}}
+</style></head><body><img class="bg" alt="" src="https://images.unsplash.com/photo-1592647420148-bfcc177e2117?w=1400&q=80&auto=format"><div class="sh"></div><div class="brand">Барбершоп</div><h1>Лезо</h1>
+<div class="bk"><h2 id="t"></h2><div class="cuts" id="cuts"></div><div class="row" id="days"></div><div class="row" id="times" style="display:grid;grid-template-columns:repeat(3,1fr)"></div><button class="go" id="go"></button></div>
+<script>
+const send=(text)=>{if(parent!==window)parent.postMessage({zayavka:text},location.origin)};
+const q=new URLSearchParams(location.search),$=i=>document.getElementById(i),pic=i=>`https://images.unsplash.com/photo-${i}?w=420&h=560&fit=crop&q=80&auto=format`;
+const C=[['Фейд',600,'1593702275687-f8b402bf1fb5'],['Помпадур',750,'1582771498000-8ad44e6c84db'],['Кроп',550,'1640301133543-41fe25ad6450']],D=['пт 8','сб 9','нд 10','пн 11'],H=['10:00','11:30','13:00','15:30','17:00','19:00'],busy=[[1,3],[0,1,4],[2],[5]];
+let c=+(q.get('c1')??0),d=+(q.get('d')??0),h=q.has('h')?+q.get('h'):null,ok=q.has('ok');
+const btn=(t,on,f,off)=>{const b=document.createElement('button');b.innerHTML=t;b.className=on?'on':'';b.disabled=!!off;b.onclick=()=>{f();ok=false;draw()};return b};
+function draw(){$('t').textContent=ok?'Чекаємо на вас':'Оберіть стрижку';
+ $('cuts').replaceChildren(...C.map((x,i)=>{const b=btn(`<img alt="" src="${pic(x[2])}">${x[0]}<span>${x[1]} грн</span>`,i===c,()=>c=i);b.className='cut'+(i===c?' on':'');return b}));
+ $('days').replaceChildren(...D.map((x,i)=>btn(x,i===d,()=>{d=i;if(busy[i].includes(h))h=null})));$('times').replaceChildren(...H.map((x,i)=>btn(x,i===h,()=>h=i,busy[d].includes(i))));
+ $('go').innerHTML=ok?`<span>Записано: ${D[d]}, ${H[h]}</span><span>${C[c][0]}</span>`:h===null?'<span>Залишилося обрати час</span>':`<span>Записатися на ${D[d]}, ${H[h]}</span><span>${C[c][1]} грн</span>`}
+$('go').onclick=()=>{if(h!==null&&!ok){ok=true;draw();send(`${C[c][0]}, ${D[d]}, ${H[h]}. ${C[c][1]} грн`)}};draw();
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Пелюстка, концепт сайту квіткової студії</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Yeseva+One&family=Golos+Text:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font:400 19px/1.4 "Golos Text",sans-serif;background:var(--bg);color:var(--ink);transition:background .5s,color .5s}
+#ph{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover}
+.brand{position:absolute;left:56px;top:36px;font-weight:600}h1{position:absolute;left:52px;top:min(150px,17vh);font:400 min(88px,6.1vw)/1 "Yeseva One";letter-spacing:-.02em;z-index:1}
+.why{position:absolute;left:56px;top:min(356px,calc(17vh + 13.5vw));width:min(380px,34vw)}
+.sz{position:absolute;left:56px;bottom:154px;display:flex;gap:10px}.sz button{font:600 18px "Golos Text";padding:13px 20px;border:2px solid var(--ink);border-radius:99px;background:none;color:inherit;cursor:pointer}.sz button.on{background:var(--ink);color:var(--bg)}
+.go{position:absolute;left:56px;bottom:56px;font:600 21px "Golos Text";border:0;border-radius:99px;padding:22px 36px;background:var(--ink);color:var(--bg);cursor:pointer}
+.col{position:absolute;right:36px;top:50%;transform:translateY(-50%);display:grid;gap:14px}.col button{width:58px;height:58px;border-radius:50%;border:4px solid #fff;cursor:pointer;transition:transform .2s;box-shadow:0 4px 16px #0004}.col button.on{transform:scale(1.35)}
+@media(max-width:700px){#ph{width:100%;height:calc(100% - 385px)}.brand{left:20px;top:20px;color:var(--top)}h1{left:18px;top:auto;bottom:246px;font-size:min(62px,14.6vw)}.why{left:20px;right:20px;width:auto;top:auto;bottom:186px;font-size:17px}.sz{left:20px;bottom:116px}.sz button{font-size:16px;padding:10px 16px}.go{left:20px;right:20px;bottom:28px;padding:19px}.col{right:18px;top:calc(50% - 192px);gap:8px}.col button{width:40px;height:40px;border-width:3px}}
+</style></head><body><img id="ph" alt=""><div class="brand">Пелюстка</div><h1 id="t"></h1><p class="why" id="w"></p><div class="sz" id="s"></div><button class="go" id="g"></button><div class="col" id="c"></div>
+<script>
+const send=(text)=>{if(parent!==window)parent.postMessage({zayavka:text},location.origin)};
+const q=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+const F=[['Бордові<br>троянди','Для вечора, який хочеться запам’ятати.','#a3142c','#f6596b','#3d0312','1694735043383-a7c966667e9d',95,'#fff'],['Білі<br>тюльпани','Перші ознаки весни, навіть якщо надворі сніг.','#f4f7f4','#0f7fa3','#f6fbf8','1611857589560-c82b89c6e9fa',70,'#fff'],['Жовті<br>хризантеми','Стоять найдовше й світять навіть у похмурий день.','#f2c81e','#1b3fa0','#ffe27a','1665089475920-4582c67a3157',60,'#1b2a5c'],['Бузкова<br>гортензія','Одна гілка заповнює всю вазу.','#a99cf0','#2a1c6b','#d8d0ff','1668662126664-a38a7e265220',160,'#2a1c6b'],['Молочні<br>півонії','Розкриваються на другий день, тому везіть завчасно.','#f3b9c6','#f6dfe0','#5a1c33','1782038522377-4205a7e0d060',180,'#5a1c33']];
+const N=[7,15,25];let f=+(q.get('f')??0),s=+(q.get('s')??1);
+F.forEach(x=>{new Image().src=url(x[5])});function url(i){return `https://images.unsplash.com/photo-${i}?w=1300&h=1300&fit=crop&q=82&auto=format`}
+const btn=(t,on,go)=>{const b=document.createElement('button');b.textContent=t;b.className=on?'on':'';b.onclick=()=>{go();draw()};return b};
+function draw(){const x=F[f];document.body.style.cssText=`--bg:${x[3]};--ink:${x[4]};--top:${x[7]}`;$('ph').src=url(x[5]);$('t').innerHTML=x[0];$('w').textContent=x[1];
+ $('s').replaceChildren(...N.map((n,i)=>btn(n+' стебел',i===s,()=>s=i)));$('g').textContent=`Замовити за ${(x[6]*N[s]).toLocaleString('uk-UA')} грн`;
+ $('c').replaceChildren(...F.map((y,i)=>{const b=btn('',i===f,()=>f=i);b.style.background=y[2];b.setAttribute('aria-label',y[0].replace('<br>',' '));return b}))}
+$('g').onclick=()=>{const x=F[f];send(`${x[0].replace('<br>',' ')}, ${N[s]} стебел. ${(x[6]*N[s]).toLocaleString('uk-UA')} грн`);$('g').textContent='Замовлення прийнято'};
+draw();
+</script></body></html>
