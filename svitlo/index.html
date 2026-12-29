@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Савелій, дизайнер контенту. Концепт для Marvin Visual</title>
+<meta name="description" content="Один вигаданий дім і весь контент для нього: банер, пост, сторіз, карусель.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header id="hero">
+  <canvas aria-label="Тривимірний дім із басейном, освітлення залежить від обраного часу" role="img"></canvas>
+  <div class="over">
+    <h1>Дім ще не збудовано.<br>Контент уже готовий.</h1>
+    <p>Савелій, дизайнер контенту.<br>Концепт для Marvin Visual</p>
+  </div>
+</header>
+
+<main>
+  <section class="lead">
+    <h2>Посуньте сонце. Зміниться все, що нижче.</h2>
+    <p>Банер, сторіз, пост і карусель зняті в одній 3D-сцені. Світло, кадр і заголовок підлаштовуються під годину. Кожен макет можна зберегти в повному розмірі.</p>
+  </section>
+
+  <figure class="banner">
+    <canvas data-f="banner" role="img" aria-label="Банер для сайту з будинком Obriy House"></canvas>
+    <figcaption><span>Банер для сайту</span><button data-save="banner">Зберегти 1920 × 820</button></figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure class="story">
+      <canvas data-f="story" role="img" aria-label="Сторіз: консоль будинку над водою"></canvas>
+      <figcaption><span>Сторіз</span><button data-save="story">Зберегти 1080 × 1920</button></figcaption>
+    </figure>
+    <figure class="post">
+      <canvas data-f="post" role="img" aria-label="Пост: бетонна вежа й тераса"></canvas>
+      <figcaption><span>Пост для Instagram і LinkedIn</span><button data-save="post">Зберегти 1080 × 1350</button></figcaption>
+    </figure>
+  </div>
+
+  <figure class="caro">
+    <div class="slides" tabindex="0" aria-label="Карусель із трьох слайдів">
+      <canvas data-f="slide1" role="img" aria-label="Слайд 1: Sold"></canvas>
+      <canvas data-f="slide2" role="img" aria-label="Слайд 2: before"></canvas>
+      <canvas data-f="slide3" role="img" aria-label="Слайд 3: it’s built"></canvas>
+    </div>
+    <figcaption><span>Карусель: один кадр переходить зі слайда на слайд</span><button data-save="slide1 slide2 slide3">Зберегти 3 слайди</button></figcaption>
+  </figure>
+
+  <section class="end">
+    <h2>Можу так само підготувати контент для ваших проєктів.</h2>
+    <div>
+      <p>Працюю віддалено, погодинно. Ідеї, тексти й макети роблю разом із Claude AI, тому швидко показую кілька варіантів. Цю сторінку теж зроблено з ним.</p>
+      <p class="links"><a href="https://mrfrasin.github.io/cafe-demo/studio/">Інші роботи</a><a href="https://www.instagram.com/vkladka.studio/">Instagram</a></p>
+      <p class="note">Obriy House вигаданий. Це концепт для відгуку на вакансію, а не офіційний матеріал Marvin Visual.</p>
+    </div>
+  </section>
+</main>
+
+<div class="dial">
+  <output id="clock" for="sun">19:00</output>
+  <input id="sun" type="range" min="6" max="22" step="0.05" value="19" aria-label="Час доби">
+  <span id="hint">Посуньте сонце</span>
+</div>
+<script type="module" src="app.js?v=5"></script>
+</body>
+</html>
