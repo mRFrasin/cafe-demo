@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Хід. Майстерня годинників, концепт студії «Вкладка»</title>
+<meta name="description" content="Механічний годинник, у якому можна взяти в руки кожну деталь: покрутити, наблизити, розкрити. Концепт сайту майстерні.">
+<meta name="theme-color" content="#c9d0d5">
+<meta property="og:title" content="Хід. Майстерня годинників">
+<meta property="og:description" content="Візьміть у руки будь-яку деталь годинника. Концепт студії «Вкладка».">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2310151d'/%3E%3Cpath d='M16 6v10l6 4' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div class="spot" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div id="page">
+<header class="top">
+  <a class="logo" href="#hero">Хід</a>
+  <nav aria-label="Розділи"><a href="#rozbyrannia">Розбирання</a><a href="#detali">Деталі</a><a href="#diahnostyka">Діагностика</a><a href="#vartist">Вартість</a></nav>
+  <a class="book" href="#vartist">Записати годинник</a>
+</header>
+
+<main>
+<section id="hero" class="see">
+  <h1 aria-label="Годинник має йти"><span>Годинник</span><span>має йти</span></h1>
+  <div class="intro">
+    <p>Якщо став, розберемо й знайдемо чому. А цей розберіть самі. <span id="cnt">Кожну деталь можна взяти в руки.</span></p>
+    <div class="acts"><button class="btn" data-open="">Розібрати годинник</button><a class="lnk" href="#vartist">Порахувати ремонт</a></div>
+  </div>
+</section>
+
+<section id="rozbyrannia" class="see">
+  <h2 class="vh">Як ми розбираємо годинник</h2>
+  <ol>
+    <li><div><h3>Спершу ремінець</h3><p>Він заважає. Потім кришка, безель, скло. Кожен гвинт лягає в свою комірку, щоб повернутися на те саме місце.</p><button class="lnk" data-open="bezel">Взяти безель</button></div></li>
+    <li><div><h3>Стрілки</h3><p>Знімаємо двома важелями крізь плівку. Одна подряпина на циферблаті, і годинник уже не той.</p><button class="lnk" data-open="dial">Взяти циферблат</button></div></li>
+    <li><div><h3>Перевертаємо</h3><p>Далі працюємо з того боку, якого ви ніколи не бачите. Тут усе й відбувається.</p><button class="lnk" data-open="bridge">Взяти міст</button></div></li>
+    <li><div><h3>Баланс</h3><p>Його виймаємо першим і тримаємо за край. Якщо годинник падав, причина майже завжди тут.</p><button class="lnk" data-open="balance">Взяти баланс</button></div></li>
+    <li><div><h3>Усе на столі</h3><p>Миємо, дивимося під мікроскопом, змащуємо шістьма різними мастилами. Фото цього столу надсилаємо вам.</p></div></li>
+    <li><div><h3>І назад</h3><p>Складаємо, регулюємо. Тиждень годинник лежить у шести положеннях, і тільки тоді ми дзвонимо.</p></div></li>
+  </ol>
+</section>
+
+<section id="detali">
+  <div class="head"><h2>З чого він складається</h2><p>Відкрийте будь-який вузол. Його можна крутити, наближати й розкрити на ще дрібніші деталі.</p></div>
+  <ol class="spec" id="spec"></ol>
+</section>
+
+<section id="diahnostyka">
+  <div class="head">
+    <h2>Послухайте, що з ним</h2>
+    <p>Майстер спершу слухає. Прилад ставить крапку на кожен «цок»: рівна лінія, отже, іде добре. Оберіть годинник і порівняйте.</p>
+  </div>
+  <div class="scope">
+    <div class="cases" role="radiogroup" aria-label="Стан годинника"></div>
+    <div class="paper"><canvas id="trace" role="img" aria-label="Графік ходу годинника"></canvas>
+      <dl><div><dt>Хід за добу</dt><dd id="r1"></dd></div><div><dt>Амплітуда</dt><dd id="r2"></dd></div><div><dt>Нерівність</dt><dd id="r3"></dd></div></dl>
+    </div>
+    <div class="verdict" aria-live="polite"><h3 id="vt"></h3><p id="vp"></p><p id="vc"></p>
+      <div class="acts"><button class="btn" id="play" aria-pressed="false">Увімкнути звук</button><button class="lnk" id="take">Додати до розрахунку</button><button class="lnk" id="blame">Показати деталь</button></div></div>
+  </div>
+  <p class="fine">Прилад навчальний: він показує типові картини, а не ваш годинник. Нерівність у звуці підсилено, щоб її було чути.</p>
+</section>
+
+<section id="voronennia" class="see">
+  <div class="heat">
+    <h2>Синій колір тут не фарба</h2>
+    <p>Сталь синіє сама, коли її нагріти приблизно до 300 °C. Кілька зайвих градусів, і колір утік. Спробуйте зловити.</p>
+    <output id="deg">20 °C</output>
+    <p id="tone" aria-live="polite">Полірована сталь</p>
+    <div class="acts"><button class="btn" id="burn">Тримайте, щоб гріти</button><button class="lnk" id="again" hidden>Відполірувати й почати знову</button></div>
+  </div>
+</section>
+
+<section id="vartist">
+  <div class="head"><h2>Скільки коштує</h2><p>Оберіть годинник і роботи. Ціну та строк видно одразу, після огляду ми їх підтверджуємо.</p></div>
+  <form id="calc" novalidate>
+    <fieldset class="kinds"><legend>Який годинник</legend><div></div></fieldset>
+    <fieldset class="works"><legend>Що зробити</legend><div></div></fieldset>
+    <fieldset class="who"><legend>Коли принесете</legend><div class="days"></div>
+      <label>Ім’я<input id="name" autocomplete="off" maxlength="40"></label>
+      <label>Модель годинника<input id="model" autocomplete="off" maxlength="40" placeholder="Наприклад, «Ракета», 1978"></label>
+      <button class="btn" type="submit">Виписати квитанцію</button><p id="err" role="alert"></p></fieldset>
+  </form>
+  <div class="ticket" id="ticket" aria-live="polite">
+    <div class="stub"><b>Хід</b><span id="tn">№ 0000</span></div>
+    <div class="body"><p id="tw"></p><ul id="tl"></ul><dl><div><dt>Разом</dt><dd id="ts"></dd></div><div><dt>Готово</dt><dd id="td"></dd></div></dl><p id="tc"></p><button class="lnk" id="print" type="button" hidden>Надрукувати</button></div>
+  </div>
+</section>
+
+<section id="pytannia">
+  <h2>Перед тим, як принести</h2>
+  <div>
+    <details open><summary>Як часто чистити механічний годинник?</summary><p>Раз на 4–6 років, навіть якщо він іде точно. Мастило густішає, і деталі починають зношувати одна одну.</p></details>
+    <details><summary>Чи нормально, що він поспішає?</summary><p>До 15 секунд за добу для звичайної механіки це норма. Якщо раптом стало кілька хвилин, часто винен магніт: чохол телефона, колонка, застібка сумки.</p></details>
+    <details><summary>А якщо деталей уже не випускають?</summary><p>Шукаємо донора або виточуємо вісь чи гвинт за зразком. Якщо не вийде, скажемо про це до початку роботи.</p></details>
+    <details><summary>Що зробити, коли всередину потрапила вода?</summary><p>Витягніть головку, не заводьте годинник і не грійте його. Принесіть того самого дня: іржа з’являється за лічені години.</p></details>
+    <details><summary>Чи можна полірувати корпус?</summary><p>Можна, але старому годиннику це часто шкодить: зникають грані й написи. Спершу покажемо, що саме зміниться.</p></details>
+  </div>
+</section>
+
+<section id="fin" class="see">
+  <h2 aria-label="Принесіть свій">Принесіть<br>свій</h2>
+  <div class="info">
+    <p>Вівторок – субота, 10:00–19:00<br>Діагностика безкоштовна, 20 хвилин</p>
+    <a class="btn" href="#vartist">Записати годинник</a>
+    <p class="note">Це концепт сайту. Майстерні «Хід» не існує, заявки нікуди не надсилаються. Зробила студія <a href="https://www.instagram.com/vkladka.studio/">«Вкладка»</a>.</p>
+  </div>
+</section>
+</main>
+</div>
+
+<div id="tip" aria-hidden="true"></div>
+
+<div id="view" role="dialog" aria-modal="true" aria-labelledby="vn" hidden>
+  <div id="stage" aria-label="Деталь. Крутіть стрілками, наближайте плюсом і мінусом" tabindex="0" role="application"></div>
+  <svg id="wires" aria-hidden="true"></svg><div id="tags" aria-live="polite"></div>
+  <div class="bar"><button id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg><span>До сайту</span></button><p id="hint"></p>
+    <button id="mute" aria-pressed="true" aria-label="Звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="m17 9 5 6m0-6-5 6"/></svg></button></div>
+  <div class="zoom"><button id="zin" aria-label="Наблизити">+</button><button id="zout" aria-label="Віддалити">−</button></div>
+  <div class="card">
+    <div class="ttl"><p class="num" aria-hidden="true"><span id="roll"></span></p><h2 id="vn"></h2><div class="nav"><button id="prev" aria-label="Попередня деталь"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" aria-label="Наступна деталь"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
+    <div class="txt" id="txt"><p id="vd"></p><dl id="vf"></dl><p id="vb"></p></div>
+    <div class="ctl"><label class="cal"><span id="cl">Складено</span><input id="ex" type="range" min="0" max="100" value="0" aria-label="Розкрити на деталі"><span id="cr">Розкрито</span></label>
+      <div class="acts"><button class="btn" id="act"></button><button class="lnk" id="add"></button></div></div>
+  </div>
+  <div class="strip" id="strip" role="listbox" aria-label="Усі вузли"></div>
+</div>
+<noscript><p class="nojs">Для 3D-годинника потрібен JavaScript.</p></noscript>
+<script src="app.js?v=3" defer></script>
+</body>
+</html>
