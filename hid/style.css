@@ -2,7 +2,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:0}
 body{background:var(--bg);color:var(--ink);font:400 clamp(17px,1.2vw,21px)/1.5 "Sofia Sans",sans-serif;overflow-x:hidden}
-#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
+#gl{position:fixed;inset:0 0 auto;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none}
 main{position:relative;z-index:1}
 h1,h2,h3{font-family:var(--disp);line-height:.86;letter-spacing:-.012em}
 h2{font-weight:600;font-size:clamp(56px,9vw,176px);text-wrap:balance}
